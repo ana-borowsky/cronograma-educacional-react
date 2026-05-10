@@ -108,9 +108,8 @@ const Home = () => {
           <div className="lg:w-1/2">
 
             <h1
-              className="text-6xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight 
-             bg-clip-text text-transparent 
-             bg-gradient-to-b from-yellow-400 to-orange-500 
+              className="text-6xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight
+             bg-clip-text text-transparent
              drop-shadow-lg
              [-webkit-text-stroke:2px_black]"
             >
@@ -164,7 +163,7 @@ const Home = () => {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 -mt-10">
-            
+
             <div className="col-span-2">
               <h3 className="text-2xl font-bold text-neutral-700 mb-4 mt-25 flex items-center gap-2">
                 <DatasetIcon className="text-yellow-600" /> Otimização inteligente de tempo
@@ -188,9 +187,9 @@ const Home = () => {
                     </div>
                   </div>
                     <p className="text-sm text-neutral-700 mt-2">Tarefas mal-feitas ou não feitas. Falta de tempo e sobrecarga. </p>
-                  
+
                 </div>
-                
+
                 <div>
                   <p className="font-semibold text-neutral-800 mt-8 mb-8">Planejamento Beezer (Otimizado por I.A.)</p>
                   <div className="flex space-x-4 justify-center">
@@ -241,7 +240,7 @@ const Home = () => {
         </div>
 
         <div className="pt-10">
-          
+
           <h2 className="text-5xl font-bold text-neutral-800 text-center pb-4 mt-10 -mb-20">
             Funcionalidades essenciais
           </h2>
@@ -316,7 +315,7 @@ const Home = () => {
             onClick={openSignupModal}
           >
             Comece Grátis <Zap className="ml-2 h-5 w-5" />
-          </Button>          
+          </Button>
         </div>
       </div>
 

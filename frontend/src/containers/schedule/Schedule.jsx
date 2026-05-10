@@ -31,7 +31,7 @@ const getWeekRangeText = (startDate) => {
   const endDate = new Date(startDate)
   endDate.setDate(startDate.getDate() + 6)
   
-  const options = { month: 'short', day: 'numeric' }
+  const options = { month: 'long', day: 'numeric' }
   const startText = startDate.toLocaleDateString('pt-BR', options) 
   const endText = endDate.toLocaleDateString('pt-BR', options)
   

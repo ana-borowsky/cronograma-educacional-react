@@ -1,25 +1,16 @@
-import React from 'react';
-import { Progress } from "@/components/ui/progress";
+import { Progress } from "@/components/ui/progress"
 
-/**
- * @param {object} props
- * @param {number} props.progressValue
- * @param {string} props.progressText
- */
 export function TimeProgress({ progressValue, progressText }) {
   return (
-    <div className="mb-8 p-4 bg-neutral-200 rounded-lg">
-      <div className="h-2 bg-neutral-400 rounded-full mb-1">
+    <div className="space-y-1.5">
+      <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
         <Progress
           value={progressValue}
           className="h-full bg-transparent"
-          indicatorClassName="bg-green-500 rounded-full" 
+          indicatorClassName="bg-green-300 rounded-full transition-all duration-500"
         />
       </div>
-
-      <p className="text-neutral-600 text-sm font-medium">
-        {progressText}
-      </p>
+      <p className="text-xs text-gray-400 font-medium">{progressText}</p>
     </div>
   )
 }

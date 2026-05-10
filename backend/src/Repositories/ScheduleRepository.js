@@ -1,20 +1,21 @@
 import { db } from "../db.js"
 import ScheduleModel from "../Models/ScheduleModel.js"
 
-const BASE_SELECT = `
+// Planned sessions — tasks that have a planning + schedule record
+const PLANNED_SELECT = `
   SELECT
     user.idUser,
     planning.idPlanning,
     task.idTask,
-    planning.startTime   AS startHour,
-    planning.endTime     AS endHour,
+    planning.startTime      AS startHour,
+    planning.endTime        AS endHour,
     planning.executionDate,
-    task.name            AS text,
-    task.type            AS taskType,
-    task.dueDate         AS taskDueDate,
-    task.weight          AS taskWeight,
+    task.name               AS text,
+    task.type               AS taskType,
+    task.dueDate            AS taskDueDate,
+    task.weight             AS taskWeight,
     discipline.color,
-    discipline.name      AS disciplineName
+    discipline.name         AS disciplineName
   FROM beezer.schedule
   JOIN beezer.planning   AS planning   ON beezer.schedule.idPlanning  = planning.idPlanning
   JOIN beezer.task       AS task       ON planning.idTask              = task.idTask
@@ -22,20 +23,46 @@ const BASE_SELECT = `
   JOIN beezer.user       AS user       ON beezer.schedule.idUser       = user.idUser
 `
 
+// Unplanned tasks — shown by dueDate at a fixed 09:00–10:00 slot when no planning exists for that week
+const UNPLANNED_SELECT = `
+  SELECT
+    discipline.idUser,
+    NULL                   AS idPlanning,
+    task.idTask,
+    '09:00:00'             AS startHour,
+    '10:00:00'             AS endHour,
+    task.dueDate           AS executionDate,
+    task.name              AS text,
+    task.type              AS taskType,
+    task.dueDate           AS taskDueDate,
+    task.weight            AS taskWeight,
+    discipline.color,
+    discipline.name        AS disciplineName
+  FROM beezer.task       AS task
+  JOIN beezer.discipline AS discipline ON task.idDiscipline = discipline.idDiscipline
+`
+
 const rowToModel = (row) => {
-  const execDate = row.executionDate
+  const execDate = row.executionDate instanceof Date
+    ? row.executionDate
+    : new Date(row.executionDate + 'T12:00:00')
+
   const jsDayOfWeek = execDate.getDay()
   const dayIndex = jsDayOfWeek === 0 ? 6 : jsDayOfWeek - 1
-  const startHour = Number(row.startHour.split(":")[0])
-  const endHour   = Number(row.endHour.split(":")[0])
+
+  const parseHour = (t) => {
+    if (typeof t === 'string') return Number(t.split(':')[0])
+    // mysql2 may return TIME as a string like '09:00:00'
+    return Number(String(t).split(':')[0])
+  }
 
   return new ScheduleModel({
     idUser:         row.idUser,
     idPlanning:     row.idPlanning,
     idTask:         row.idTask,
     dayIndex,
-    startHour,
-    endHour,
+    startHour:      parseHour(row.startHour),
+    endHour:        parseHour(row.endHour),
     text:           row.text,
     color:          row.color,
     executionDate:  execDate,
@@ -64,7 +91,8 @@ class ScheduleRepository {
 
   async getScheduleByUser(idUser) {
     const [rows] = await db.query(
-      BASE_SELECT + `WHERE user.idUser = ? AND task.status = 'Pendente' ORDER BY planning.executionDate`,
+      PLANNED_SELECT +
+      `WHERE user.idUser = ? AND task.status = 'Pendente' ORDER BY planning.executionDate`,
       [idUser]
     )
     return rows.map(rowToModel).map(s => { delete s.idUser; return s })
@@ -74,15 +102,30 @@ class ScheduleRepository {
     const first = new Date(`${startDate}T12:00:00`)
     const last  = new Date(first)
     last.setDate(last.getDate() + 6)
+    const start = first.toISOString().split('T')[0]
+    const end   = last.toISOString().split('T')[0]
 
-    const [rows] = await db.query(
-      BASE_SELECT +
+    // 1. Fetch planned sessions for this week
+    const [plannedRows] = await db.query(
+      PLANNED_SELECT +
       `WHERE user.idUser = ? AND task.status = 'Pendente'
-       AND planning.executionDate BETWEEN ? AND ?
-       ORDER BY planning.executionDate`,
-      [idUser, first.toISOString().split('T')[0], last.toISOString().split('T')[0]]
+       AND planning.executionDate BETWEEN ? AND ?`,
+      [idUser, start, end]
     )
-    return rows.map(rowToModel).map(s => { delete s.idUser; return s })
+
+    // 2. If no planned sessions, fall back to tasks by dueDate
+    if (plannedRows.length === 0) {
+      const [unplannedRows] = await db.query(
+        UNPLANNED_SELECT +
+        `WHERE discipline.idUser = ? AND task.status = 'Pendente'
+         AND task.dueDate BETWEEN ? AND ?
+         ORDER BY task.dueDate`,
+        [idUser, start, end]
+      )
+      return unplannedRows.map(rowToModel).map(s => { delete s.idUser; return s })
+    }
+
+    return plannedRows.map(rowToModel).map(s => { delete s.idUser; return s })
   }
 }
 

@@ -50,7 +50,7 @@ const Layout = ({ children }) => {
       <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-10">
         <div className="flex items-center justify-between px-6 py-2">
           <Link to="/" className="transition-transform duration-300 hover:scale-105">
-            <img src="/assets/logo.svg" style={{ width: '90px', height: 'auto' }} alt="Beezer" />
+            <img src="/assets/logo.svg" style={{ width: '120px', height: 'auto' }} alt="Beezer" />
           </Link>
 
           <div className="flex gap-2">

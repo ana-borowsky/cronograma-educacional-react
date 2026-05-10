@@ -3,6 +3,16 @@ import { TimeProgress } from "@/components/schedule/TimeProgress"
 
 const DAYS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo']
 
+const colorStyle = {
+  yellow:'#eab308', blue:'#3b82f6', purple:'#a855f7',
+  green:'#22c55e',  red:'#ef4444',  orange:'#f97316', pink:'#ec4899',
+}
+
+const typeBadge = {
+  Prova:    'bg-blue-50 text-blue-500',
+  Trabalho: 'bg-green-50 text-green-600',
+}
+
 const formatDateForAPI = (date) => {
   const y = date.getFullYear()
   const m = String(date.getMonth() + 1).padStart(2, '0')
@@ -13,23 +23,25 @@ const formatDateForAPI = (date) => {
 const formatWeekRange = (startDate) => {
   const end = new Date(startDate)
   end.setDate(end.getDate() + 6)
-  const opts = { day: 'numeric', month: 'short' }
+  const opts = { day: 'numeric', month: 'long' }
   return `${startDate.toLocaleDateString('pt-BR', opts)} – ${end.toLocaleDateString('pt-BR', opts)}`
 }
 
-const pad = (n) => String(n).padStart(2, '0')
-
-const typeBadge = {
-  Prova:    'bg-blue-50 text-blue-500',
-  Trabalho: 'bg-green-50 text-green-600',
+const dueDateDayIndex = (dueDateRaw) => {
+  const d = new Date(typeof dueDateRaw === 'string'
+    ? dueDateRaw.includes('T') ? dueDateRaw : dueDateRaw + 'T12:00:00'
+    : dueDateRaw)
+  const js = d.getDay()
+  return js === 0 ? 6 : js - 1
 }
 
-const TaskRow = ({ event, onToggle, done }) => (
+const TaskRow = ({ task, done, onToggle }) => (
   <div className={`flex items-start gap-2.5 py-2 transition ${done ? 'opacity-50' : ''}`}>
     <button
-      onClick={() => onToggle(event)}
+      onClick={() => onToggle(task)}
       className={`
-        cursor-pointer mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition
+        cursor-pointer mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0
+        flex items-center justify-center transition
         ${done ? 'bg-gray-300 border-gray-300' : 'border-gray-300 hover:border-gray-500'}
       `}
     >
@@ -38,33 +50,27 @@ const TaskRow = ({ event, onToggle, done }) => (
 
     <div className="flex-1 min-w-0">
       <p className={`text-sm font-medium truncate ${done ? 'line-through text-gray-400' : 'text-gray-700'}`}>
-        {event.text}
+        {task.name}
       </p>
-      <div className="flex items-center gap-2 mt-0.5">
-        <span className="text-xs text-gray-400">
-          {pad(event.startHour)}:00 – {pad(event.endHour)}:00
-        </span>
-        {event.taskType && (
-          <span className={`text-xs px-1.5 py-0.5 rounded-md font-medium ${typeBadge[event.taskType] || 'bg-gray-50 text-gray-400'}`}>
-            {event.taskType}
+      <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+        <span className="text-xs text-gray-400">{task.disciplineName}</span>
+        {task.type && (
+          <span className={`text-xs px-1.5 py-0.5 rounded-md font-medium ${typeBadge[task.type] || 'bg-gray-50 text-gray-400'}`}>
+            {task.type}
           </span>
         )}
       </div>
     </div>
 
-    {/* discipline color dot */}
-    <span className="w-2 h-2 rounded-full flex-shrink-0 mt-1.5" style={{
-      backgroundColor: {
-        yellow:'#eab308', blue:'#3b82f6', purple:'#a855f7',
-        green:'#22c55e', red:'#ef4444', orange:'#f97316',
-        pink:'#ec4899',
-      }[event.color] || '#9ca3af'
-    }} />
+    <span
+      className="w-2 h-2 rounded-full flex-shrink-0 mt-1.5"
+      style={{ backgroundColor: colorStyle[task.color] || '#9ca3af' }}
+    />
   </div>
 )
 
 const ToDoList = ({ weekStartDate }) => {
-  const [events, setEvents] = useState([])
+  const [tasks, setTasks] = useState([])
   const [done, setDone] = useState(new Set())
   const [isLoading, setIsLoading] = useState(false)
 
@@ -74,15 +80,17 @@ const ToDoList = ({ weekStartDate }) => {
       setIsLoading(true)
       try {
         const apiDate = formatDateForAPI(weekStartDate)
-        const res = await fetch(`http://localhost:8800/schedules/weekSchedule/1?weekStartDate=${apiDate}`)
+        const res = await fetch(`http://localhost:8800/tasks/week/1?weekStartDate=${apiDate}`)
         if (res.ok) {
-          setEvents(await res.json())
-          setDone(new Set())
+          const data = await res.json()
+          setTasks(data)
+          // Pre-mark tasks already completed
+          setDone(new Set(data.filter(t => t.status === 'Concluído').map(t => t.idTask)))
         } else {
-          setEvents([])
+          setTasks([])
         }
       } catch {
-        setEvents([])
+        setTasks([])
       } finally {
         setIsLoading(false)
       }
@@ -90,40 +98,41 @@ const ToDoList = ({ weekStartDate }) => {
     fetchWeekTasks()
   }, [weekStartDate])
 
-  const handleToggle = async (event) => {
-    const isDone = done.has(event.idPlanning)
+  const handleToggle = async (task) => {
+    const isDone = done.has(task.idTask)
     const newStatus = isDone ? 'Pendente' : 'Concluído'
 
     setDone(prev => {
       const next = new Set(prev)
-      isDone ? next.delete(event.idPlanning) : next.add(event.idPlanning)
+      isDone ? next.delete(task.idTask) : next.add(task.idTask)
       return next
     })
 
     try {
-      await fetch(`http://localhost:8800/tasks/${event.idTask}`, {
+      await fetch(`http://localhost:8800/tasks/${task.idTask}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus }),
       })
     } catch {
-      // revert on error
       setDone(prev => {
         const next = new Set(prev)
-        isDone ? next.add(event.idPlanning) : next.delete(event.idPlanning)
+        isDone ? next.add(task.idTask) : next.delete(task.idTask)
         return next
       })
     }
   }
 
-  // Group events by dayIndex
   const byDay = useMemo(() => {
     const map = Array.from({ length: 7 }, () => [])
-    events.forEach(e => { if (e.dayIndex >= 0 && e.dayIndex < 7) map[e.dayIndex].push(e) })
+    tasks.forEach(t => {
+      const idx = dueDateDayIndex(t.dueDate)
+      if (idx >= 0 && idx < 7) map[idx].push(t)
+    })
     return map
-  }, [events])
+  }, [tasks])
 
-  const total = events.length
+  const total = tasks.length
   const completedCount = done.size
   const progressPercent = total > 0 ? (completedCount / total) * 100 : 0
   const progressLabel = total > 0
@@ -132,7 +141,6 @@ const ToDoList = ({ weekStartDate }) => {
 
   return (
     <div className="w-1/3 flex flex-col gap-4 bg-white border border-gray-200 rounded-xl shadow-sm p-6 overflow-y-auto">
-      {/* Week header */}
       <div>
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-0.5">Semana</p>
         <p className="text-base font-bold text-gray-800">
@@ -151,19 +159,19 @@ const ToDoList = ({ weekStartDate }) => {
         </div>
       ) : (
         <div className="space-y-5">
-          {byDay.map((dayEvents, dayIndex) => {
-            if (dayEvents.length === 0) return null
+          {byDay.map((dayTasks, dayIndex) => {
+            if (dayTasks.length === 0) return null
             return (
               <div key={dayIndex}>
                 <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
                   {DAYS[dayIndex]}
                 </p>
                 <div className="divide-y divide-gray-100">
-                  {dayEvents.map((event, i) => (
+                  {dayTasks.map(task => (
                     <TaskRow
-                      key={`${event.idPlanning}-${i}`}
-                      event={event}
-                      done={done.has(event.idPlanning)}
+                      key={task.idTask}
+                      task={task}
+                      done={done.has(task.idTask)}
                       onToggle={handleToggle}
                     />
                   ))}

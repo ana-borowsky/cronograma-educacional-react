@@ -42,5 +42,10 @@ class TasksService {
     const repo = new TasksRepository()
     return await repo.getDayTask(idDiscipline)
   }
-  
+
+  async getWeekTasks(idUser, startDate, endDate) {
+    const repo = new TasksRepository()
+    return await repo.getWeekTasks(idUser, startDate, endDate)
+  }
+
 } export default TasksService

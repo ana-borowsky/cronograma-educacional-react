@@ -188,12 +188,12 @@ const Disciplines = () => {
             className={`
               cursor-pointer px-3 py-1 text-sm font-medium rounded-full border transition duration-200
               ${selectedProject === 'all'
-                ? 'bg-gray-900 text-white border-gray-900'
+                ? 'bg-gray-100 text-gray-800 border-gray-300'
                 : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
               }
             `}
           >
-            Todos os projetos
+            Todos
           </button>
           {projects.map(({ name, color }) => (
             <button
@@ -202,7 +202,7 @@ const Disciplines = () => {
               className={`
                 cursor-pointer flex items-center gap-1.5 px-3 py-1 text-sm font-medium rounded-full border transition duration-200
                 ${selectedProject === name
-                  ? 'bg-gray-900 text-white border-gray-900'
+                  ? 'bg-gray-100 text-gray-800 border-gray-300'
                   : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
                 }
               `}

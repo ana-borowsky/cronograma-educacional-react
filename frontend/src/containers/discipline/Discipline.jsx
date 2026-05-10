@@ -25,12 +25,20 @@ const formatShortDate = (dateStr) => {
   return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })
 }
 
+const formatHours = (raw) => {
+  if (!raw) return null
+  const h = raw.toString().replace(/:00:00$/, '').replace(/:00$/, '')
+  return `${h}h`
+}
+
 const TaskCard = ({ task, onEdit, onStatusChange }) => {
   const [isCompleted, setIsCompleted] = useState(task.status === 'Concluído')
+  const [isHovered, setIsHovered] = useState(false)
   const config = taskTypeConfig[task.type] || taskTypeConfig.Trabalho
   const taskDateStr = task.dueDate?.split('T')[0]
   const todayStr = getTodayStr()
   const isOverdue = taskDateStr && taskDateStr < todayStr && !isCompleted
+  const hours = formatHours(task.estimatedHours)
 
   useEffect(() => {
     setIsCompleted(task.status === 'Concluído')
@@ -49,6 +57,8 @@ const TaskCard = ({ task, onEdit, onStatusChange }) => {
         shadow-sm p-3 transition duration-200 hover:shadow-md
         ${isCompleted ? 'opacity-60' : ''}
       `}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <div className="flex items-start gap-2">
         <button
@@ -65,22 +75,36 @@ const TaskCard = ({ task, onEdit, onStatusChange }) => {
           <p className={`text-sm font-medium truncate ${isCompleted ? 'line-through text-gray-400' : 'text-gray-700'}`}>
             {task.name}
           </p>
-          <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-            <span className={`w-2 h-2 rounded-full flex-shrink-0 ${config.dotClass}`}></span>
-            <span className="text-xs text-gray-400">{task.type}</span>
+
+          {/* Info row */}
+          <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+            {hours && (
+              <span className="text-xs text-gray-400">{hours}</span>
+            )}
+
+            {task.weight && (
+              <>
+                <span className="text-xs text-gray-300">·</span>
+                <span className="text-xs text-gray-400">Dif. {task.weight}</span>
+              </>
+            )}
+
+            {(task.dueDate || isOverdue) && (
+              <span className="text-xs text-gray-300">·</span>
+            )}
             {isOverdue ? (
-              <span className="text-xs text-red-400 font-medium">
-                · Atrasado desde {formatShortDate(task.dueDate)}
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 text-red-400 text-xs">
+                Atrasado · {formatShortDate(task.dueDate)}
               </span>
             ) : task.dueDate ? (
-              <span className="text-xs text-gray-400">· {formatShortDate(task.dueDate)}</span>
+              <span className="text-xs text-gray-400">{formatShortDate(task.dueDate)}</span>
             ) : null}
           </div>
         </div>
 
         <button
           onClick={() => onEdit(task)}
-          className="cursor-pointer text-gray-300 hover:text-yellow-500 transition flex-shrink-0 p-0.5"
+          className={`cursor-pointer text-gray-300 hover:text-yellow-500 transition flex-shrink-0 p-0.5 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
           title="Editar"
         >
           <PencilIcon />

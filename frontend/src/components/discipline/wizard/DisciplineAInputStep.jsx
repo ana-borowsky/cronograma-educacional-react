@@ -26,7 +26,7 @@ export function DisciplineAInputStep({ onFileSelected }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-400 leading-relaxed">
+      <p className="text-sm text-muted-foreground leading-relaxed">
         Envie uma imagem ou PDF com o plano de ensino da disciplina. A I.A. vai extrair nome, sala, horários e dificuldade automaticamente.
       </p>
 
@@ -42,25 +42,25 @@ export function DisciplineAInputStep({ onFileSelected }) {
             ? 'border-yellow-400 bg-yellow-50'
             : fileName
               ? 'border-green-300 bg-green-50'
-              : 'border-gray-200 bg-gray-50 hover:border-gray-300 hover:bg-gray-100'
+              : 'border-border bg-muted hover:border-foreground/50 hover:bg-muted/80'
           }
         `}
       >
-        <div className={fileName ? 'text-green-500' : 'text-gray-300'}>
+        <div className={fileName ? 'text-green-500' : 'text-muted-foreground/40'}>
           <UploadIcon />
         </div>
 
         {fileName ? (
           <>
             <p className="text-sm font-semibold text-green-600">{fileName}</p>
-            <p className="text-xs text-gray-400">Clique para trocar o arquivo</p>
+            <p className="text-xs text-muted-foreground">Clique para trocar o arquivo</p>
           </>
         ) : (
           <>
-            <p className="text-sm font-medium text-gray-500">
+            <p className="text-sm font-medium text-muted-foreground">
               Arraste o arquivo aqui ou <span className="text-yellow-600 font-semibold">clique para selecionar</span>
             </p>
-            <p className="text-xs text-gray-400">PDF, PNG, JPG — até 10 MB</p>
+            <p className="text-xs text-muted-foreground">PDF, PNG, JPG — até 10 MB</p>
           </>
         )}
 

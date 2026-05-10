@@ -3,7 +3,7 @@ import loadingAnimation from "@/animations/loading.json"
 
 export function GlobalLoader() {
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-white/80 z-[9999]">
+    <div className="fixed inset-0 flex items-center justify-center bg-background/80 z-[9999]">
       <Lottie
         animationData={loadingAnimation}
         loop

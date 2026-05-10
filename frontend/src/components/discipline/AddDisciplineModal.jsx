@@ -26,7 +26,7 @@ const StepIndicator = ({ currentStep, total }) => (
         <div key={n} className="flex items-center gap-2">
           <div className={`
             flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold transition-all
-            ${done ? 'bg-yellow-500 text-yellow-900' : active ? 'bg-yellow-500 text-yellow-900 ring-4 ring-yellow-100' : 'bg-gray-100 text-gray-400'}
+            ${done ? 'bg-yellow-500 text-yellow-900' : active ? 'bg-yellow-500 text-yellow-900 ring-4 ring-yellow-100' : 'bg-muted text-muted-foreground'}
           `}>
             {done ? (
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -34,10 +34,10 @@ const StepIndicator = ({ currentStep, total }) => (
               </svg>
             ) : n}
           </div>
-          <span className={`text-xs font-medium ${active ? 'text-gray-700' : 'text-gray-400'}`}>
+          <span className={`text-xs font-medium ${active ? 'text-foreground' : 'text-muted-foreground'}`}>
             {STEPS[i].label}
           </span>
-          {n < total && <div className={`w-8 h-px ${done ? 'bg-yellow-400' : 'bg-gray-200'}`} />}
+          {n < total && <div className={`w-8 h-px ${done ? 'bg-yellow-400' : 'bg-border'}`} />}
         </div>
       )
     })}

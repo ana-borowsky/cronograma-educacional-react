@@ -91,7 +91,7 @@ export const WorkFormModal = ({ isOpen, onClose, idDiscipline, editData, type, o
     <ModalShell title={title} onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-gray-600">Nome</label>
+          <label className="text-sm font-medium text-foreground">Nome</label>
           <Input
             type="text"
             name="name"
@@ -103,7 +103,7 @@ export const WorkFormModal = ({ isOpen, onClose, idDiscipline, editData, type, o
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-gray-600">Duração estimada (horas)</label>
+          <label className="text-sm font-medium text-foreground">Duração estimada (horas)</label>
           <Input
             type="number"
             name="estimatedHours"
@@ -117,7 +117,7 @@ export const WorkFormModal = ({ isOpen, onClose, idDiscipline, editData, type, o
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-gray-600">Data de entrega</label>
+          <label className="text-sm font-medium text-foreground">Data de entrega</label>
           <Input
             type="date"
             name="dueDate"
@@ -128,7 +128,7 @@ export const WorkFormModal = ({ isOpen, onClose, idDiscipline, editData, type, o
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-gray-600">Nível de dificuldade (1–10)</label>
+          <label className="text-sm font-medium text-foreground">Nível de dificuldade (1–10)</label>
           <Input
             name="weight"
             type="number"

@@ -112,11 +112,11 @@ const Disciplines = () => {
   return (
     <Layout>
       {/* Date Carousel */}
-      <div className="w-full bg-white border-b border-gray-200 py-4 px-6">
+      <div className="w-full bg-card border-b border-border py-4 px-6">
         <div className="flex items-center justify-center gap-3">
           <button
             onClick={handlePrevDay}
-            className="cursor-pointer p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition"
+            className="cursor-pointer p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition"
             aria-label="Dia anterior"
           >
             <ChevronLeftIcon />
@@ -133,17 +133,17 @@ const Disciplines = () => {
                     cursor-pointer flex flex-col items-center px-4 py-2 rounded-xl transition duration-200 min-w-[64px]
                     ${isSelected
                       ? 'border border-yellow-500'
-                      : 'text-gray-400 hover:bg-gray-50'
+                      : 'text-muted-foreground hover:bg-muted'
                     }
                   `}
                 >
-                  <span className={`text-xs font-medium uppercase tracking-wide ${isSelected ? 'text-yellow-600' : 'text-gray-400'}`}>
+                  <span className={`text-xs font-medium uppercase tracking-wide ${isSelected ? 'text-yellow-600' : 'text-muted-foreground'}`}>
                     {DAY_ABBRS[date.getDay()]}
                   </span>
-                  <span className={`text-2xl font-bold leading-tight ${isSelected ? 'text-yellow-600' : 'text-gray-700'}`}>
+                  <span className={`text-2xl font-bold leading-tight ${isSelected ? 'text-yellow-600' : 'text-foreground'}`}>
                     {date.getDate()}
                   </span>
-                  <span className={`text-xs ${isSelected ? 'text-yellow-500' : 'text-gray-400'}`}>
+                  <span className={`text-xs ${isSelected ? 'text-yellow-500' : 'text-muted-foreground'}`}>
                     {MONTH_ABBRS[date.getMonth()]}
                   </span>
                 </button>
@@ -153,7 +153,7 @@ const Disciplines = () => {
 
           <button
             onClick={handleNextDay}
-            className="cursor-pointer p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition"
+            className="cursor-pointer p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition"
             aria-label="Próximo dia"
           >
             <ChevronRightIcon />
@@ -161,7 +161,7 @@ const Disciplines = () => {
 
           <button
             onClick={() => setSelectedDate(new Date())}
-            className="cursor-pointer ml-2 px-4 py-1.5 text-sm font-medium border border-gray-300 rounded-full text-gray-600 hover:bg-gray-50 transition"
+            className="cursor-pointer ml-2 px-4 py-1.5 text-sm font-medium border border-border rounded-full text-foreground hover:bg-muted transition"
           >
             Hoje
           </button>
@@ -169,16 +169,16 @@ const Disciplines = () => {
       </div>
 
       {/* Project Filters */}
-      <div className="w-full bg-white border-b border-gray-200 px-6 py-3">
+      <div className="w-full bg-card border-b border-border px-6 py-3">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider mr-1">Filtrar</span>
+          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mr-1">Filtrar</span>
           <button
             onClick={() => setSelectedProject('all')}
             className={`
               cursor-pointer px-3 py-1 text-sm font-medium rounded-full border transition duration-200
               ${selectedProject === 'all'
-                ? 'bg-gray-100 text-gray-800 border-gray-300'
-                : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
+                ? 'bg-muted text-foreground border-border'
+                : 'bg-card text-foreground border-border hover:bg-muted'
               }
             `}
           >
@@ -191,8 +191,8 @@ const Disciplines = () => {
               className={`
                 cursor-pointer px-3 py-1 text-sm font-medium rounded-full border transition duration-200
                 ${selectedProject === name
-                  ? 'bg-gray-100 text-gray-800 border-gray-300'
-                  : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
+                  ? 'bg-muted text-foreground border-border'
+                  : 'bg-card text-foreground border-border hover:bg-muted'
                 }
               `}
             >
@@ -214,7 +214,7 @@ const Disciplines = () => {
                 style={{ width: '250px', height: 'auto' }}
                 alt="Sem disciplinas"
               />
-              <p className="text-gray-400 text-sm">
+              <p className="text-muted-foreground text-sm">
                 {disciplines.length === 0
                   ? 'Nenhuma disciplina cadastrada. Clique em + para adicionar!'
                   : 'Nenhuma disciplina neste projeto.'}

@@ -29,14 +29,14 @@ const PlusIcon = () => (
 )
 
 const Label = ({ children }) => (
-  <label className="text-sm font-medium text-gray-600">{children}</label>
+  <label className="text-sm font-medium text-foreground">{children}</label>
 )
 
 const ScheduleRow = ({ schedule, index, onChange, onRemove, showRemove }) => {
   const set = (field, value) => onChange(index, { ...schedule, [field]: value })
 
   return (
-    <div className="flex flex-col gap-2 p-3 rounded-xl bg-gray-50 border border-gray-100">
+    <div className="flex flex-col gap-2 p-3 rounded-xl bg-muted border border-border">
       {/* Day pills */}
       <div className="flex flex-wrap gap-1.5">
         {DAYS.map((day, i) => {
@@ -50,7 +50,7 @@ const ScheduleRow = ({ schedule, index, onChange, onRemove, showRemove }) => {
                 cursor-pointer px-2.5 py-1 rounded-full text-xs font-semibold border transition duration-150
                 ${isSelected
                   ? 'bg-yellow-50 border-yellow-400 text-yellow-700'
-                  : 'bg-white border-gray-200 text-gray-500 hover:border-gray-300 hover:bg-gray-50'
+                  : 'bg-card border-border text-muted-foreground hover:border-foreground/50 hover:bg-muted'
                 }
               `}
             >
@@ -71,7 +71,7 @@ const ScheduleRow = ({ schedule, index, onChange, onRemove, showRemove }) => {
             required
           />
         </div>
-        <span className="text-xs text-gray-400 flex-shrink-0">até</span>
+        <span className="text-xs text-muted-foreground flex-shrink-0">até</span>
         <div className="flex-1">
           <Input
             type="time"
@@ -85,7 +85,7 @@ const ScheduleRow = ({ schedule, index, onChange, onRemove, showRemove }) => {
           <button
             type="button"
             onClick={() => onRemove(index)}
-            className="cursor-pointer text-gray-300 hover:text-red-400 transition flex-shrink-0 p-1"
+            className="cursor-pointer text-muted-foreground/40 hover:text-red-400 transition flex-shrink-0 p-1"
             title="Remover horário"
           >
             <TrashIcon />
@@ -151,7 +151,7 @@ const DisciplineForm = ({ disciplineData, setDisciplineData }) => {
         <button
           type="button"
           onClick={addSchedule}
-          className="cursor-pointer flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 transition mt-1"
+          className="cursor-pointer flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition mt-1"
         >
           <PlusIcon /> Adicionar outro dia
         </button>
@@ -159,7 +159,7 @@ const DisciplineForm = ({ disciplineData, setDisciplineData }) => {
 
       {/* Difficulty */}
       <div className="space-y-1.5">
-        <Label>Nível de dificuldade <span className="text-gray-400 font-normal">(1 = fácil, 10 = difícil)</span></Label>
+        <Label>Nível de dificuldade <span className="text-muted-foreground font-normal">(1 = fácil, 10 = difícil)</span></Label>
         <Input
           name="weight"
           type="number"
@@ -186,7 +186,7 @@ const DisciplineForm = ({ disciplineData, setDisciplineData }) => {
                 onClick={() => setField("color", value)}
                 className={`
                   cursor-pointer w-7 h-7 rounded-full ${tw} transition duration-150
-                  ${isSelected ? 'ring-2 ring-offset-2 ring-gray-400 scale-110' : 'opacity-60 hover:opacity-100'}
+                  ${isSelected ? 'ring-2 ring-offset-2 ring-foreground/40 scale-110' : 'opacity-60 hover:opacity-100'}
                 `}
               />
             )

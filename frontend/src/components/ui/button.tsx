@@ -14,11 +14,11 @@ const buttonVariants = cva(
         destructive:
           "bg-red-50 text-red-600 border border-red-200 hover:bg-red-100",
         outline:
-          "border border-gray-200 bg-white text-gray-600 hover:bg-gray-50",
+          "border border-border bg-background text-foreground hover:bg-muted",
         secondary:
-          "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50",
+          "bg-card border border-border text-foreground hover:bg-muted",
         ghost:
-          "text-gray-500 hover:bg-gray-100 hover:text-gray-700",
+          "text-muted-foreground hover:bg-muted hover:text-foreground",
         link:
           "text-yellow-600 underline-offset-4 hover:underline",
         "yellow-primary":

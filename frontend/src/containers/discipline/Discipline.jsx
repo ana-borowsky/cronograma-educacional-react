@@ -53,7 +53,7 @@ const TaskCard = ({ task, onEdit, onStatusChange }) => {
   return (
     <div
       className={`
-        bg-white rounded-lg border border-gray-100 border-l-4 ${config.borderClass}
+        bg-card rounded-lg border border-border border-l-4 ${config.borderClass}
         shadow-sm p-3 transition duration-200 hover:shadow-md
         ${isCompleted ? 'opacity-60' : ''}
       `}
@@ -65,46 +65,46 @@ const TaskCard = ({ task, onEdit, onStatusChange }) => {
           onClick={handleCheck}
           className={`
             cursor-pointer mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition
-            ${isCompleted ? 'bg-gray-300 border-gray-300' : 'border-gray-300 hover:border-gray-500'}
+            ${isCompleted ? 'bg-muted border-muted' : 'border-border hover:border-foreground'}
           `}
         >
-          {isCompleted && <span className="w-1.5 h-1.5 rounded-full bg-white"></span>}
+          {isCompleted && <span className="w-1.5 h-1.5 rounded-full bg-card"></span>}
         </button>
 
         <div className="flex-1 min-w-0">
-          <p className={`text-sm font-medium truncate ${isCompleted ? 'line-through text-gray-400' : 'text-gray-700'}`}>
+          <p className={`text-sm font-medium truncate ${isCompleted ? 'line-through text-muted-foreground' : 'text-foreground'}`}>
             {task.name}
           </p>
 
           {/* Info row */}
           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
             {hours && (
-              <span className="text-xs text-gray-400">{hours}</span>
+              <span className="text-xs text-muted-foreground">{hours}</span>
             )}
 
             {task.weight && (
               <>
-                <span className="text-xs text-gray-300">·</span>
-                <span className="text-xs text-gray-400">Dif. {task.weight}</span>
+                <span className="text-xs text-muted-foreground/50">·</span>
+                <span className="text-xs text-muted-foreground">Dif. {task.weight}</span>
               </>
             )}
 
             {(task.dueDate || isOverdue) && (
-              <span className="text-xs text-gray-300">·</span>
+              <span className="text-xs text-muted-foreground/50">·</span>
             )}
             {isOverdue ? (
               <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 text-red-400 text-xs">
                 Atrasado · {formatShortDate(task.dueDate)}
               </span>
             ) : task.dueDate ? (
-              <span className="text-xs text-gray-400">{formatShortDate(task.dueDate)}</span>
+              <span className="text-xs text-muted-foreground">{formatShortDate(task.dueDate)}</span>
             ) : null}
           </div>
         </div>
 
         <button
           onClick={() => onEdit(task)}
-          className={`cursor-pointer text-gray-300 hover:text-yellow-500 transition flex-shrink-0 p-0.5 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+          className={`cursor-pointer text-muted-foreground/40 hover:text-yellow-500 transition flex-shrink-0 p-0.5 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
           title="Editar"
         >
           <PencilIcon />
@@ -183,10 +183,10 @@ const Discipline = ({ disciplineData, onRefresh, selectedDate }) => {
   }
 
   return (
-    <div className="w-72 flex-shrink-0 flex flex-col rounded-xl bg-gray-50 border border-gray-200">
+    <div className="w-72 flex-shrink-0 flex flex-col rounded-xl bg-muted border border-border">
       {/* Column Header */}
       <div
-        className="relative px-4 pt-4 pb-3 bg-white border-b border-gray-100 cursor-pointer group rounded-t-xl"
+        className="relative px-4 pt-4 pb-3 bg-card border-b border-border cursor-pointer group rounded-t-xl"
         onClick={() => setIsDisciplineModalOpen(true)}
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
@@ -208,21 +208,21 @@ const Discipline = ({ disciplineData, onRefresh, selectedDate }) => {
       </div>
 
       {/* Subheader: count + add buttons */}
-      <div className="px-4 py-2 flex items-center justify-between bg-white border-b border-gray-100">
-        <span className="text-xs text-gray-400 font-medium">
+      <div className="px-4 py-2 flex items-center justify-between bg-card border-b border-border">
+        <span className="text-xs text-muted-foreground font-medium">
           {filteredTasks.length} atividade{filteredTasks.length !== 1 ? 's' : ''}
         </span>
         <div className="flex gap-2">
           <button
             onClick={(e) => { e.stopPropagation(); handleOpenModal('Trabalho') }}
-            className="cursor-pointer text-xs text-gray-400 hover:text-green-600 font-medium transition"
+            className="cursor-pointer text-xs text-muted-foreground hover:text-green-600 font-medium transition"
             title="Adicionar trabalho"
           >
             + Trabalho
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); handleOpenModal('Prova') }}
-            className="cursor-pointer text-xs text-gray-400 hover:text-blue-600 font-medium transition"
+            className="cursor-pointer text-xs text-muted-foreground hover:text-blue-600 font-medium transition"
             title="Adicionar prova"
           >
             + Prova
@@ -233,9 +233,9 @@ const Discipline = ({ disciplineData, onRefresh, selectedDate }) => {
       {/* Task List */}
       <div className="flex-1 px-3 py-3 space-y-2">
         {loading ? (
-          <p className="text-center text-xs text-gray-400 py-6">Carregando...</p>
+          <p className="text-center text-xs text-muted-foreground py-6">Carregando...</p>
         ) : filteredTasks.length === 0 ? (
-          <p className="text-center text-xs text-gray-400 py-10">Sem atividades para este dia</p>
+          <p className="text-center text-xs text-muted-foreground py-10">Sem atividades para este dia</p>
         ) : (
           filteredTasks.map(task => (
             <TaskCard

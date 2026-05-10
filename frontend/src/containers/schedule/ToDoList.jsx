@@ -42,20 +42,20 @@ const TaskRow = ({ task, done, onToggle }) => (
       className={`
         cursor-pointer mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0
         flex items-center justify-center transition
-        ${done ? 'bg-gray-300 border-gray-300' : 'border-gray-300 hover:border-gray-500'}
+        ${done ? 'bg-muted border-muted' : 'border-border hover:border-foreground'}
       `}
     >
-      {done && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+      {done && <span className="w-1.5 h-1.5 rounded-full bg-card" />}
     </button>
 
     <div className="flex-1 min-w-0">
-      <p className={`text-sm font-medium truncate ${done ? 'line-through text-gray-400' : 'text-gray-700'}`}>
+      <p className={`text-sm font-medium truncate ${done ? 'line-through text-muted-foreground' : 'text-foreground'}`}>
         {task.name}
       </p>
       <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-        <span className="text-xs text-gray-400">{task.disciplineName}</span>
+        <span className="text-xs text-muted-foreground">{task.disciplineName}</span>
         {task.type && (
-          <span className={`text-xs px-1.5 py-0.5 rounded-md font-medium ${typeBadge[task.type] || 'bg-gray-50 text-gray-400'}`}>
+          <span className={`text-xs px-1.5 py-0.5 rounded-md font-medium ${typeBadge[task.type] || 'bg-muted text-muted-foreground'}`}>
             {task.type}
           </span>
         )}
@@ -140,10 +140,10 @@ const ToDoList = ({ weekStartDate }) => {
     : 'Nenhuma tarefa esta semana'
 
   return (
-    <div className="w-1/3 flex flex-col gap-4 bg-white border border-gray-200 rounded-xl shadow-sm p-6 overflow-y-auto">
+    <div className="w-1/3 flex flex-col gap-4 bg-card text-card-foreground border border-border rounded-xl shadow-sm p-6 overflow-y-auto">
       <div>
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-0.5">Semana</p>
-        <p className="text-base font-bold text-gray-800">
+        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Semana</p>
+        <p className="text-base font-bold text-foreground">
           {weekStartDate ? formatWeekRange(weekStartDate) : '—'}
         </p>
       </div>
@@ -151,11 +151,11 @@ const ToDoList = ({ weekStartDate }) => {
       <TimeProgress progressValue={progressPercent} progressText={progressLabel} />
 
       {isLoading ? (
-        <p className="text-sm text-gray-400 text-center py-8">Carregando...</p>
+        <p className="text-sm text-muted-foreground text-center py-8">Carregando...</p>
       ) : total === 0 ? (
         <div className="flex flex-col items-center justify-center flex-grow py-10 gap-3">
           <img src="/assets/gatinho_balao_disciplinas.svg" style={{ width: '180px' }} alt="" />
-          <p className="text-sm text-gray-400">Sem tarefas para esta semana</p>
+          <p className="text-sm text-muted-foreground">Sem tarefas para esta semana</p>
         </div>
       ) : (
         <div className="space-y-5">
@@ -163,10 +163,10 @@ const ToDoList = ({ weekStartDate }) => {
             if (dayTasks.length === 0) return null
             return (
               <div key={dayIndex}>
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">
                   {DAYS[dayIndex]}
                 </p>
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-border">
                   {dayTasks.map(task => (
                     <TaskRow
                       key={task.idTask}

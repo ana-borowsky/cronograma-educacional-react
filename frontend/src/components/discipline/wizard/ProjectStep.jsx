@@ -36,7 +36,7 @@ export function ProjectStep({ selectedProject, onProjectSelected }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-400">Selecione o projeto ao qual esta disciplina pertence.</p>
+      <p className="text-sm text-muted-foreground">Selecione o projeto ao qual esta disciplina pertence.</p>
 
       <div className="flex flex-wrap gap-2">
         {allProjects.map(p => (
@@ -48,7 +48,7 @@ export function ProjectStep({ selectedProject, onProjectSelected }) {
               cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium border transition duration-150
               ${selectedProject?.toLowerCase() === p.toLowerCase()
                 ? 'bg-yellow-50 border-yellow-400 text-yellow-700'
-                : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
+                : 'bg-card border-border text-foreground hover:border-foreground/50 hover:bg-muted'
               }
             `}
           >
@@ -68,13 +68,13 @@ export function ProjectStep({ selectedProject, onProjectSelected }) {
               className="h-8 px-3 text-sm rounded-full border border-yellow-400 outline-none focus:ring-2 focus:ring-yellow-100 w-36"
             />
             <button type="button" onClick={handleAdd} className="cursor-pointer text-xs text-yellow-600 font-semibold hover:underline">OK</button>
-            <button type="button" onClick={() => { setIsAdding(false); setNewName("") }} className="cursor-pointer text-xs text-gray-400 hover:text-gray-600">Cancelar</button>
+            <button type="button" onClick={() => { setIsAdding(false); setNewName("") }} className="cursor-pointer text-xs text-muted-foreground hover:text-foreground">Cancelar</button>
           </div>
         ) : (
           <button
             type="button"
             onClick={() => setIsAdding(true)}
-            className="cursor-pointer flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium border border-dashed border-gray-300 text-gray-400 hover:border-gray-400 hover:text-gray-600 transition"
+            className="cursor-pointer flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium border border-dashed border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground transition"
           >
             <PlusIcon /> Novo
           </button>
@@ -82,8 +82,8 @@ export function ProjectStep({ selectedProject, onProjectSelected }) {
       </div>
 
       {selectedProject && (
-        <p className="text-xs text-gray-400">
-          Selecionado: <span className="font-semibold text-gray-600">{selectedProject}</span>
+        <p className="text-xs text-muted-foreground">
+          Selecionado: <span className="font-semibold text-foreground">{selectedProject}</span>
         </p>
       )}
     </div>

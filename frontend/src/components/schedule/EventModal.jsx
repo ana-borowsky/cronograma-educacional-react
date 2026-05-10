@@ -26,9 +26,9 @@ const formatDueDate = (raw) => {
 const pad = (n) => String(n).padStart(2, "0")
 
 const Row = ({ label, children }) => (
-  <div className="flex items-start gap-3 py-2.5 border-b border-gray-100 last:border-0">
-    <span className="text-xs font-medium text-gray-400 w-24 flex-shrink-0 pt-0.5">{label}</span>
-    <span className="text-sm text-gray-700">{children}</span>
+  <div className="flex items-start gap-3 py-2.5 border-b border-border last:border-0">
+    <span className="text-xs font-medium text-muted-foreground w-24 flex-shrink-0 pt-0.5">{label}</span>
+    <span className="text-sm text-foreground">{children}</span>
   </div>
 )
 
@@ -36,7 +36,7 @@ export const EventModal = ({ event, onClose }) => {
   if (!event) return null
 
   const dot = colorDot[event.color] || "bg-gray-400"
-  const badge = typeBadge[event.taskType] || "bg-gray-50 text-gray-500"
+  const badge = typeBadge[event.taskType] || "bg-muted text-muted-foreground"
 
   return (
     <ModalShell
@@ -50,7 +50,7 @@ export const EventModal = ({ event, onClose }) => {
       onClose={onClose}
       maxWidth="max-w-sm"
     >
-      <div className="divide-y divide-gray-100">
+      <div className="divide-y divide-border">
         {event.taskType && (
           <Row label="Tipo">
             <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold ${badge}`}>

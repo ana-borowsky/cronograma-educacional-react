@@ -1,6 +1,19 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import LoginModal from '../LoginModal'
+import { useDarkMode } from '@/lib/useDarkMode'
+
+const SunIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-4 h-4">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7z" />
+  </svg>
+)
+
+const MoonIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-4 h-4">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75 9.75 9.75 0 0 1 8.25 6a9.72 9.72 0 0 1 .75-3.752A9.753 9.753 0 0 0 3 12c0 5.385 4.365 9.75 9.75 9.75 4.592 0 8.464-3.172 9.502-7.498z" />
+  </svg>
+)
 
 const UserIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-4 h-4">
@@ -12,6 +25,7 @@ const Layout = ({ children }) => {
   const location = useLocation()
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
   const [userName, setUserName] = useState('Estudante')
+  const [dark, setDark] = useDarkMode()
 
   useEffect(() => {
     fetch('http://localhost:8800/user/1')
@@ -35,8 +49,8 @@ const Layout = ({ children }) => {
           flex items-center gap-2 px-4 py-1.5 text-sm font-medium rounded-full
           transition duration-200 ease-in-out
           ${isActive
-            ? 'bg-gray-100 text-gray-800 border border-gray-300'
-            : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
+            ? 'bg-muted text-foreground border border-border'
+            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
           }
         `}
       >
@@ -47,7 +61,7 @@ const Layout = ({ children }) => {
 
   return (
     <div className="flex flex-col w-screen min-w-[320px] min-h-[100vh]">
-      <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-10">
+      <header className="w-full bg-card border-b border-border sticky top-0 z-10">
         <div className="flex items-center justify-between px-6 py-2">
           <Link to="/" className="transition-transform duration-300 hover:scale-105">
             <img src="/assets/logo.svg" style={{ width: '120px', height: 'auto' }} alt="Beezer" />
@@ -58,16 +72,26 @@ const Layout = ({ children }) => {
             <NavTab href="/scheduleandtasks">Cronograma</NavTab>
           </div>
 
-          {/* User chip */}
-          <button
-            onClick={() => setIsLoginModalOpen(true)}
-            className="cursor-pointer flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-200 bg-gray-50 hover:bg-gray-100 transition text-sm text-gray-700"
-          >
-            <span className="w-6 h-6 rounded-full bg-yellow-500 text-yellow-900 flex items-center justify-center text-xs font-bold flex-shrink-0">
-              {initials || <UserIcon />}
-            </span>
-            <span className="max-w-[140px] truncate font-medium">{userName}</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setDark(d => !d)}
+              className="cursor-pointer flex items-center justify-center w-8 h-8 rounded-full border border-border bg-background hover:bg-muted transition text-foreground"
+              aria-label={dark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            >
+              {dark ? <SunIcon /> : <MoonIcon />}
+            </button>
+
+            {/* User chip */}
+            <button
+              onClick={() => setIsLoginModalOpen(true)}
+              className="cursor-pointer flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-background hover:bg-muted transition text-sm text-foreground"
+            >
+              <span className="w-6 h-6 rounded-full bg-yellow-500 text-yellow-900 flex items-center justify-center text-xs font-bold flex-shrink-0">
+                {initials || <UserIcon />}
+              </span>
+              <span className="max-w-[140px] truncate font-medium">{userName}</span>
+            </button>
+          </div>
         </div>
       </header>
 

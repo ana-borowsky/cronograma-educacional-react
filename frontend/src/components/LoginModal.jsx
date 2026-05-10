@@ -15,7 +15,7 @@ const LoginModal = ({ onClose, onSignupClick }) => {
     <ModalShell title="Entrar na conta" subtitle="Use seu e-mail e senha para acessar" onClose={onClose}>
       <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleLogin() }}>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-sm font-medium text-gray-600">E-mail</label>
+          <label htmlFor="email" className="text-sm font-medium text-foreground">E-mail</label>
           <Input
             type="email"
             id="email"
@@ -26,7 +26,7 @@ const LoginModal = ({ onClose, onSignupClick }) => {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="password" className="text-sm font-medium text-gray-600">Senha</label>
+          <label htmlFor="password" className="text-sm font-medium text-foreground">Senha</label>
           <Input
             type="password"
             id="password"
@@ -41,7 +41,7 @@ const LoginModal = ({ onClose, onSignupClick }) => {
         </Button>
 
         {onSignupClick && (
-          <p className="text-center text-sm text-gray-400 pt-1">
+          <p className="text-center text-sm text-muted-foreground pt-1">
             Não tem uma conta?{' '}
             <button type="button" onClick={onSignupClick} className="cursor-pointer text-yellow-600 font-semibold hover:underline">
               Cadastre-se

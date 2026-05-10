@@ -12,19 +12,19 @@ export const ModalShell = ({ title, onClose, children, footer, maxWidth = "max-w
     aria-modal="true"
   >
     <div
-      className={`relative bg-white rounded-2xl shadow-2xl border border-gray-100 w-full ${maxWidth} max-h-[90vh] flex flex-col`}
+      className={`relative bg-card text-card-foreground rounded-2xl shadow-2xl border border-border w-full ${maxWidth} max-h-[90vh] flex flex-col`}
       onClick={(e) => e.stopPropagation()}
     >
       {/* Header — always visible */}
-      <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-gray-100 flex-shrink-0">
+      <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-border flex-shrink-0">
         <div>
-          <h2 className="text-base font-bold text-gray-800">{title}</h2>
-          {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
+          <h2 className="text-base font-bold text-foreground">{title}</h2>
+          {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
         </div>
         {onClose && (
           <button
             onClick={onClose}
-            className="cursor-pointer p-1.5 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition flex-shrink-0 ml-4"
+            className="cursor-pointer p-1.5 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition flex-shrink-0 ml-4"
             aria-label="Fechar"
           >
             <XIcon />
@@ -39,7 +39,7 @@ export const ModalShell = ({ title, onClose, children, footer, maxWidth = "max-w
 
       {/* Footer — always visible */}
       {footer && (
-        <div className="px-6 pb-5 pt-3 border-t border-gray-100 flex-shrink-0">
+        <div className="px-6 pb-5 pt-3 border-t border-border flex-shrink-0">
           {footer}
         </div>
       )}

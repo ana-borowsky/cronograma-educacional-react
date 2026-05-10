@@ -55,7 +55,7 @@ export function DisciplineTitle({ title, project, weight, color, classroom, sche
       {/* Name row */}
       <div className="flex items-center gap-2.5">
         <span className={cn("w-3 h-3 rounded-full flex-shrink-0", colorClass)} />
-        <h2 className="text-base font-bold text-gray-800 truncate flex-1">
+        <h2 className="text-base font-bold text-foreground truncate flex-1">
           {title || "Sem nome"}
         </h2>
       </div>
@@ -63,12 +63,12 @@ export function DisciplineTitle({ title, project, weight, color, classroom, sche
       {/* Project badge */}
       {project && (
         <div className="flex items-center gap-1.5">
-          <span className="text-xs font-medium text-gray-500 truncate">{project}</span>
+          <span className="text-xs font-medium text-muted-foreground truncate">{project}</span>
         </div>
       )}
 
       {/* Info rows */}
-      <div className="flex flex-col gap-1 text-xs text-gray-400">
+      <div className="flex flex-col gap-1 text-xs text-muted-foreground">
         {schedules.map((s, i) => (
           <span key={i} className="flex items-center gap-1 flex-wrap">
             <CalendarIcon />

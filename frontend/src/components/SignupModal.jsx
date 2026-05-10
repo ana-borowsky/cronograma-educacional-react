@@ -13,22 +13,22 @@ const SignupModal = ({ onClose, onLoginClick }) => {
     <ModalShell title="Criar conta" subtitle="Preencha os dados abaixo para se cadastrar" onClose={onClose}>
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="name" className="text-sm font-medium text-gray-600">Nome completo</label>
+          <label htmlFor="name" className="text-sm font-medium text-foreground">Nome completo</label>
           <Input type="text" id="name" name="name" placeholder="Ana Krestovozdvizhenski" required />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-sm font-medium text-gray-600">E-mail</label>
+          <label htmlFor="email" className="text-sm font-medium text-foreground">E-mail</label>
           <Input type="email" id="email" name="email" placeholder="ana@gmail.com" required />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="password" className="text-sm font-medium text-gray-600">Senha</label>
+          <label htmlFor="password" className="text-sm font-medium text-foreground">Senha</label>
           <Input type="password" id="password" name="password" placeholder="••••••••••" required />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="confirm-password" className="text-sm font-medium text-gray-600">Confirmar senha</label>
+          <label htmlFor="confirm-password" className="text-sm font-medium text-foreground">Confirmar senha</label>
           <Input type="password" id="confirm-password" name="confirm-password" placeholder="••••••••••" required />
         </div>
 
@@ -36,7 +36,7 @@ const SignupModal = ({ onClose, onLoginClick }) => {
           Cadastrar
         </Button>
 
-        <p className="text-center text-sm text-gray-400 pt-1">
+        <p className="text-center text-sm text-muted-foreground pt-1">
           Já tem uma conta?{' '}
           <button type="button" onClick={onLoginClick || onClose} className="cursor-pointer text-yellow-600 font-semibold hover:underline">
             Faça login

@@ -30,7 +30,7 @@ const OPTIONS = [
 export function DisciplineInputMethodStep({ disciplineInputMethod, setDisciplineInputMethod }) {
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-400">Como você quer inserir os dados da disciplina?</p>
+      <p className="text-sm text-muted-foreground">Como você quer inserir os dados da disciplina?</p>
 
       <div className="flex flex-col gap-3">
         {OPTIONS.map(({ value, icon, title, desc, accent }) => {
@@ -44,20 +44,20 @@ export function DisciplineInputMethodStep({ disciplineInputMethod, setDiscipline
                 cursor-pointer w-full text-left flex items-start gap-4 p-4 rounded-xl border-2 transition duration-150
                 ${isSelected
                   ? 'border-yellow-400 bg-yellow-50'
-                  : 'border-gray-100 bg-white hover:border-gray-200 hover:bg-gray-50'
+                  : 'border-border bg-card hover:border-border/80 hover:bg-muted'
                 }
               `}
             >
-              <div className={`mt-0.5 flex-shrink-0 ${isSelected ? 'text-yellow-600' : 'text-gray-400'}`}>
+              <div className={`mt-0.5 flex-shrink-0 ${isSelected ? 'text-yellow-600' : 'text-muted-foreground'}`}>
                 {icon}
               </div>
               <div>
-                <p className={`text-sm font-semibold ${isSelected ? 'text-yellow-800' : 'text-gray-700'}`}>{title}</p>
-                <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">{desc}</p>
+                <p className={`text-sm font-semibold ${isSelected ? 'text-yellow-800' : 'text-foreground'}`}>{title}</p>
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{desc}</p>
               </div>
               <div className={`
                 ml-auto mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition
-                ${isSelected ? 'border-yellow-500 bg-yellow-500' : 'border-gray-300'}
+                ${isSelected ? 'border-yellow-500 bg-yellow-500' : 'border-border'}
               `}>
                 {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
               </div>

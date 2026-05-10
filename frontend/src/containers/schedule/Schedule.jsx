@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { DateTitle } from "@/components/schedule/DateTitle"
 import { TabButton } from "@/components/schedule/TabButton"
 import { GridSlot } from "@/components/schedule/GridSlot"
 import { EventSlot } from "@/components/schedule/EventSlot"
+import { EventModal } from "@/components/schedule/EventModal"
 import { ChevronLeft, ChevronRight } from "@/components/schedule/ScheduleData.jsx"
 import { useLoading } from "@/context/LoadingContext"
 
@@ -56,6 +57,7 @@ const Schedule = () => {
   const [dayEvents, setDayEvents] = useState([])
   const [studySlots, setStudySlots] = useState([])
   const [dbFreeTimes, setDbFreeTimes] = useState([])
+  const [selectedEvent, setSelectedEvent] = useState(null)
   const { isLoading, setLoading } = useLoading()
   const navigate = useNavigate()
 
@@ -328,6 +330,7 @@ const Schedule = () => {
                 key={index}
                 event={event}
                 isVisible={activeTab === 'agenda'}
+                onEventClick={setSelectedEvent}
               />
             ))}
           </div>
@@ -344,6 +347,10 @@ const Schedule = () => {
           </Button>
         </div>
       </div>
+
+      {selectedEvent && (
+        <EventModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+      )}
     </div>
   )
 }

@@ -1,54 +1,77 @@
-import React from 'react'
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useState } from "react"
+
+const UploadIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+  </svg>
+)
 
 export function DisciplineAInputStep({ onFileSelected }) {
-  const handleFileSelection = (e) => {
-    const input = e.currentTarget
-    const file = input.files[0]
+  const [fileName, setFileName] = useState(null)
+  const [isDragging, setIsDragging] = useState(false)
+
+  const handleFile = (file) => {
+    if (!file) return
+    setFileName(file.name)
     onFileSelected(file)
   }
 
-  return (
-    <div>
-      <h2 className="text-neutral-600 flex items-center text-xl font-bold mb-4  pb-2 truncate">Ler arquivo com I.A.</h2>
-      <form className="space-y-6">
-        <p className="text-neutral-600 text-sm">
-          Carregue um arquivo (ex: print) contendo a lista de disciplinas, salas e horários.
-        </p>
+  const handleChange = (e) => handleFile(e.target.files[0])
 
-        <div className="space-y-2">
-          <label htmlFor="file-upload-ensalamento" className="block text-neutral-600 font-semibold text-sm">
-            Selecione o arquivo do plano de ensino
-          </label>
-          <Input
-            type="file"
-            id="file-upload-planos"
-            name="schedule-file"
-            required
-            variant="dark"
-            className="file:bg-neutral-600 file:text-white hover:file:bg-neutral-500"
-            onChange={handleFileSelection}
-          />
+  const handleDrop = (e) => {
+    e.preventDefault()
+    setIsDragging(false)
+    handleFile(e.dataTransfer.files[0])
+  }
+
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-gray-400 leading-relaxed">
+        Envie uma imagem ou PDF com o plano de ensino da disciplina. A I.A. vai extrair nome, sala, horários e dificuldade automaticamente.
+      </p>
+
+      <label
+        htmlFor="file-upload"
+        onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={handleDrop}
+        className={`
+          cursor-pointer flex flex-col items-center justify-center gap-3
+          w-full rounded-xl border-2 border-dashed px-6 py-10 transition duration-150
+          ${isDragging
+            ? 'border-yellow-400 bg-yellow-50'
+            : fileName
+              ? 'border-green-300 bg-green-50'
+              : 'border-gray-200 bg-gray-50 hover:border-gray-300 hover:bg-gray-100'
+          }
+        `}
+      >
+        <div className={fileName ? 'text-green-500' : 'text-gray-300'}>
+          <UploadIcon />
         </div>
 
-        {/* <div className="space-y-1">
-          <label htmlFor="file-upload-planos" className="block text-neutral-600 font-semibold text-sm">
-            Selecione os arquivos dos planos de ensino das disciplinas
-          </label>
-          <Input
-            type="file"
-            id="file-upload-planos"
-            name="schedule-file"
-            required
-            multiple
-            variant="dark"
-            className="file:bg-neutral-600 file:text-white hover:file:bg-neutral-500"
-          />
-        </div> */}
-      </form>
+        {fileName ? (
+          <>
+            <p className="text-sm font-semibold text-green-600">{fileName}</p>
+            <p className="text-xs text-gray-400">Clique para trocar o arquivo</p>
+          </>
+        ) : (
+          <>
+            <p className="text-sm font-medium text-gray-500">
+              Arraste o arquivo aqui ou <span className="text-yellow-600 font-semibold">clique para selecionar</span>
+            </p>
+            <p className="text-xs text-gray-400">PDF, PNG, JPG — até 10 MB</p>
+          </>
+        )}
 
+        <input
+          id="file-upload"
+          type="file"
+          accept=".pdf,.png,.jpg,.jpeg"
+          className="hidden"
+          onChange={handleChange}
+        />
+      </label>
     </div>
   )
 }

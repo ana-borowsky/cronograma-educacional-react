@@ -1,108 +1,91 @@
-import React from 'react'
-import { cn } from "@/lib/utils"
 import { useState } from "react"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
 
-const colorMap = {
-  yellow: "bg-yellow-600",
-  red: "bg-red-600",
-  green: "bg-green-600",
-  blue: "bg-blue-600",
-  purple: "bg-blue-600",
-  orange: "bg-orange-600",
-  pink: "bg-pink-500",
-  white: "bg-white",
-  black: "bg-black",
-}
+const PRESET_PROJECTS = [
+  "Vestibular", "ENEM", "Concurso", "OAB", "ENADE",
+  "1º Período", "2º Período", "3º Período", "4º Período",
+  "1º Ano", "2º Ano", "3º Ano",
+]
+
+const PlusIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-3.5 h-3.5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+  </svg>
+)
 
 export function ProjectStep({ selectedProject, onProjectSelected }) {
-  const [projects, setProjects] = useState([
-    "vestibular",
-    "concurso",
-    "enem",
-    "Enade",
-    "OAB",
-    "primeiro periodo",
-    "segundo periodo",
-    "terceiro periodo",
-    "quarto periodo",
-    "primeiro ano",
-    "segundo ano",
-    "terceiro ano",
-  ])
-  const [newProject, setNewProject] = useState("")
+  const [extras, setExtras] = useState([])
+  const [isAdding, setIsAdding] = useState(false)
+  const [newName, setNewName] = useState("")
 
-  const handleCreateProject = () => {
-    const trimmed = newProject.trim()
-    if (!trimmed) return alert("Digite um nome válido para o projeto.")
-    if (projects.includes(trimmed)) return alert("Esse projeto já existe.")
-    setProjects([...projects, trimmed])
+  const allProjects = [...PRESET_PROJECTS, ...extras]
+
+  const handleAdd = () => {
+    const trimmed = newName.trim()
+    if (!trimmed) return
+    if (allProjects.map(p => p.toLowerCase()).includes(trimmed.toLowerCase())) {
+      onProjectSelected(trimmed)
+      setIsAdding(false)
+      setNewName("")
+      return
+    }
+    setExtras(prev => [...prev, trimmed])
     onProjectSelected(trimmed)
-    setNewProject("")
+    setIsAdding(false)
+    setNewName("")
   }
 
   return (
-    <div className="w-full">
-      <h2 className="text-neutral-600 flex items-center text-xl font-bold mb-4  pb-2 truncate">Projeto</h2>
-      <form className="space-y-6">
-        <div className="space-y-1">
-          <label htmlFor="project-select" className="block text-neutral-600 font-semibold text-sm">
-            Selecione o projeto
-          </label>
-          <div className="relative">
-            <select
-              id="project-select"
-              name="project-select"
-              className="w-full h-12 p-2.5 rounded-md bg-neutral-100 text-neutral-500 focus:outline-none focus:border-yellow-600 text-sm appearance-none pr-10"
-              value={selectedProject}
-              onChange={(e) => onProjectSelected(e.target.value)}
-            >
-              {projects.map((p) => (
-                <option key={p} value={p}>
-                  {p.charAt(0).toUpperCase() + p.slice(1)}
-                </option>
-              ))}
-              <option disabled>──────────</option>
-              <option value="" disabled>
-                Selecione ou crie um novo
-              </option>
-            </select>
-            <svg
-              className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-neutral-400"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                fillRule="evenodd"
-                d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.23 8.27a.75.75 0 01-.02-1.06z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </div>
-        </div>
+    <div className="space-y-4">
+      <p className="text-sm text-gray-400">Selecione o projeto ao qual esta disciplina pertence.</p>
 
-        <div className="space-y-1">
-          <label htmlFor="new-project" className="block text-neutral-600 font-semibold text-sm">
-            Ou crie um novo projeto
-          </label>
-          <div className="flex space-x-4">
-            <Input
+      <div className="flex flex-wrap gap-2">
+        {allProjects.map(p => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => onProjectSelected(p)}
+            className={`
+              cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium border transition duration-150
+              ${selectedProject?.toLowerCase() === p.toLowerCase()
+                ? 'bg-yellow-50 border-yellow-400 text-yellow-700'
+                : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
+              }
+            `}
+          >
+            {p}
+          </button>
+        ))}
+
+        {isAdding ? (
+          <div className="flex items-center gap-1.5">
+            <input
+              autoFocus
               type="text"
-              id="new-project"
-              name="new-project"
-              placeholder="Nome do novo projeto..."
-              value={newProject}
-              onChange={(e) => setNewProject(e.target.value)}
+              value={newName}
+              onChange={e => setNewName(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleAdd() } if (e.key === 'Escape') { setIsAdding(false); setNewName("") } }}
+              placeholder="Nome do projeto…"
+              className="h-8 px-3 text-sm rounded-full border border-yellow-400 outline-none focus:ring-2 focus:ring-yellow-100 w-36"
             />
-            <Button type="button" variant="yellow-primary" onClick={handleCreateProject} className="transition duration-200">
-              Criar
-            </Button>
+            <button type="button" onClick={handleAdd} className="cursor-pointer text-xs text-yellow-600 font-semibold hover:underline">OK</button>
+            <button type="button" onClick={() => { setIsAdding(false); setNewName("") }} className="cursor-pointer text-xs text-gray-400 hover:text-gray-600">Cancelar</button>
           </div>
-        </div>
-      </form>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setIsAdding(true)}
+            className="cursor-pointer flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium border border-dashed border-gray-300 text-gray-400 hover:border-gray-400 hover:text-gray-600 transition"
+          >
+            <PlusIcon /> Novo
+          </button>
+        )}
+      </div>
+
+      {selectedProject && (
+        <p className="text-xs text-gray-400">
+          Selecionado: <span className="font-semibold text-gray-600">{selectedProject}</span>
+        </p>
+      )}
     </div>
   )
 }

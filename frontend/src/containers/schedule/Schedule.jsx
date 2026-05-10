@@ -52,7 +52,7 @@ const convertDbToSlotKey = (freeTimeItem) => {
 }
 
 
-const Schedule = () => {
+const Schedule = ({ weekStartDate, onWeekChange }) => {
   const [activeTab, setActiveTab] = useState('agenda')
   const [dayEvents, setDayEvents] = useState([])
   const [studySlots, setStudySlots] = useState([])
@@ -60,8 +60,6 @@ const Schedule = () => {
   const [selectedEvent, setSelectedEvent] = useState(null)
   const { isLoading, setLoading } = useLoading()
   const navigate = useNavigate()
-
-  const [weekStartDate, setWeekStartDate] = useState(getStartOfWeek(new Date('2025-11-17T12:00:00')))
 
   const fetchFreeTimes = async () => {
     try {
@@ -221,19 +219,15 @@ const Schedule = () => {
   }
 
   const handlePrevWeek = () => {
-    setWeekStartDate(prevDate => {
-      const newDate = new Date(prevDate)
-      newDate.setDate(newDate.getDate() - 7)
-      return newDate
-    })
+    const newDate = new Date(weekStartDate)
+    newDate.setDate(newDate.getDate() - 7)
+    onWeekChange(newDate)
   }
 
   const handleNextWeek = () => {
-    setWeekStartDate(prevDate => {
-      const newDate = new Date(prevDate)
-      newDate.setDate(newDate.getDate() + 7)
-      return newDate
-    })
+    const newDate = new Date(weekStartDate)
+    newDate.setDate(newDate.getDate() + 7)
+    onWeekChange(newDate)
   }
 
 

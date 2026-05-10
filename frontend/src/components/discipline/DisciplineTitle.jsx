@@ -36,7 +36,18 @@ const SignalIcon = () => (
   </svg>
 )
 
-export function DisciplineTitle({ title, project, weight, color, classroom, day, startTime, endTime }) {
+const DAY_SHORT = {
+  "Segunda-feira": "Seg", "Terça-feira": "Ter", "Quarta-feira": "Qua",
+  "Quinta-feira": "Qui", "Sexta-feira": "Sex", "Sábado": "Sáb", "Domingo": "Dom",
+}
+
+const formatTime = (t) => {
+  if (!t) return null
+  if (typeof t === "string") return t.slice(0, 5)
+  return t
+}
+
+export function DisciplineTitle({ title, project, weight, color, classroom, schedules = [] }) {
   const colorClass = colorMap[color] || "bg-neutral-400"
 
   return (
@@ -52,40 +63,42 @@ export function DisciplineTitle({ title, project, weight, color, classroom, day,
       {/* Project badge */}
       {project && (
         <div className="flex items-center gap-1.5">
-          <span className={cn("w-2 h-2 rounded-full flex-shrink-0", colorClass)} />
           <span className="text-xs font-medium text-gray-500 truncate">{project}</span>
         </div>
       )}
 
-      {/* Class info row */}
-      {(day || startTime || classroom || weight) && (
-        <div className="flex items-center gap-3 text-xs text-gray-400 flex-wrap">
-          {day && (
-            <span className="flex items-center gap-1">
-              <CalendarIcon />
-              {truncateText(day, 15)}
-            </span>
-          )}
-          {(startTime || endTime) && (
-            <span className="flex items-center gap-1">
-              <ClockIcon />
-              {startTime || '—'}{endTime ? ` – ${endTime}` : ''}
-            </span>
-          )}
-          {classroom && (
-            <span className="flex items-center gap-1">
-              <BuildingIcon />
-              {truncateText(classroom, 12)}
-            </span>
-          )}
-          {weight && (
-            <span className="flex items-center gap-1">
-              <SignalIcon />
-              Dificuldade {weight}/10
-            </span>
-          )}
-        </div>
-      )}
+      {/* Info rows */}
+      <div className="flex flex-col gap-1 text-xs text-gray-400">
+        {schedules.map((s, i) => (
+          <span key={i} className="flex items-center gap-1 flex-wrap">
+            <CalendarIcon />
+            <span>{DAY_SHORT[s.day] || s.day}</span>
+            {(s.startTime || s.endTime) && (
+              <>
+                <ClockIcon />
+                <span>{formatTime(s.startTime)}{s.endTime ? ` – ${formatTime(s.endTime)}` : ''}</span>
+              </>
+            )}
+          </span>
+        ))}
+
+        {(classroom || weight) && (
+          <div className="flex items-center gap-3 flex-wrap">
+            {classroom && (
+              <span className="flex items-center gap-1">
+                <BuildingIcon />
+                {truncateText(classroom, 12)}
+              </span>
+            )}
+            {weight && (
+              <span className="flex items-center gap-1">
+                <SignalIcon />
+                Dificuldade {weight}/10
+              </span>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

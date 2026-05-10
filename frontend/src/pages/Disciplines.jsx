@@ -34,17 +34,6 @@ const formatDateKey = (date) => {
 
 const isSameDay = (a, b) => formatDateKey(a) === formatDateKey(b)
 
-const colorDotMap = {
-  yellow: 'bg-yellow-500',
-  red: 'bg-red-500',
-  green: 'bg-green-500',
-  blue: 'bg-blue-500',
-  purple: 'bg-purple-500',
-  orange: 'bg-orange-500',
-  pink: 'bg-pink-500',
-  white: 'bg-gray-300',
-  black: 'bg-gray-900',
-}
 
 const Disciplines = () => {
   const [isAddDisciplineModalOpen, setIsAddDisciplineModalOpen] = useState(false)
@@ -195,19 +184,18 @@ const Disciplines = () => {
           >
             Todos
           </button>
-          {projects.map(({ name, color }) => (
+          {projects.map(({ name }) => (
             <button
               key={name}
               onClick={() => setSelectedProject(selectedProject === name ? 'all' : name)}
               className={`
-                cursor-pointer flex items-center gap-1.5 px-3 py-1 text-sm font-medium rounded-full border transition duration-200
+                cursor-pointer px-3 py-1 text-sm font-medium rounded-full border transition duration-200
                 ${selectedProject === name
                   ? 'bg-gray-100 text-gray-800 border-gray-300'
                   : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
                 }
               `}
             >
-              <span className={`w-2 h-2 rounded-full flex-shrink-0 ${colorDotMap[color] || 'bg-gray-400'}`}></span>
               {name}
             </button>
           ))}

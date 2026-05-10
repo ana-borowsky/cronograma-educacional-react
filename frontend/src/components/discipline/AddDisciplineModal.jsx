@@ -52,9 +52,7 @@ export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
   const [disciplineData, setDisciplineData] = useState({
     name: "",
     classroom: "",
-    day: "",
-    startTime: "",
-    endTime: "",
+    schedules: [{ day: "", startTime: "", endTime: "" }],
     weight: "",
     color: "blue",
   })
@@ -78,8 +76,11 @@ export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
     const payload = {
       ...disciplineData,
       project,
-      startTime: formatTimeForBackend(disciplineData.startTime),
-      endTime: formatTimeForBackend(disciplineData.endTime),
+      schedules: disciplineData.schedules.map(s => ({
+        day: s.day,
+        startTime: formatTimeForBackend(s.startTime),
+        endTime: formatTimeForBackend(s.endTime),
+      })),
       idUser,
     }
     try {
@@ -127,9 +128,11 @@ export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
     disciplineInputMethod === "manual" ? saveManual() : saveFile()
   }
 
-  const validateDisciplineData = () =>
-    !!(disciplineData.name && disciplineData.classroom && disciplineData.day &&
-       disciplineData.startTime && disciplineData.endTime && disciplineData.weight && disciplineData.color)
+  const validateDisciplineData = () => {
+    if (!disciplineData.name || !disciplineData.classroom || !disciplineData.weight || !disciplineData.color) return false
+    return disciplineData.schedules.length > 0 &&
+      disciplineData.schedules.every(s => s.day && s.startTime && s.endTime)
+  }
 
   return (
     <ModalShell title="Inserir disciplina" onClose={onClose}>

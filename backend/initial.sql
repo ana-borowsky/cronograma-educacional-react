@@ -28,12 +28,19 @@ CREATE TABLE IF NOT EXISTS discipline (
     color VARCHAR(12) NOT NULL,
     project VARCHAR(45) NOT NULL,
     classroom VARCHAR(45),
-    day VARCHAR(45),
-    startTime TIME,
-    endTime TIME,
     weight SMALLINT NOT NULL,
     PRIMARY KEY(idDiscipline),
     FOREIGN KEY(idUser) REFERENCES user(idUser) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS discipline_schedule (
+    idDisciplineSchedule INTEGER NOT NULL AUTO_INCREMENT,
+    idDiscipline INTEGER NOT NULL,
+    day VARCHAR(45) NOT NULL,
+    startTime TIME NOT NULL,
+    endTime TIME NOT NULL,
+    PRIMARY KEY(idDisciplineSchedule),
+    FOREIGN KEY(idDiscipline) REFERENCES discipline(idDiscipline) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS task (
@@ -112,10 +119,18 @@ values  (1, 1, 'Segunda-feira', '14:00:00', 60),
 
 
 -- Inserindo disciplinas
-insert into beezer.discipline (idDiscipline, idUser, name, color, project, classroom, day, startTime, endTime, weight)
-values  (1, 1, 'Algoritmos e Programação', 'green', 'Projeto Final', 'Lab 101', 'Segunda-feira', '08:00:00', '10:00:00', 10),
-        (2, 1, 'Banco de Dados', 'blue', 'Sistema Web', 'Sala 203', 'Terça-feira', '08:00:00', '10:00:00', 9),
-        (3, 1, 'Engenharia de Software', 'sky', 'App Mobile', 'Sala 305', 'Quarta-feira', '10:00:00', '12:00:00', 8);
+insert into beezer.discipline (idDiscipline, idUser, name, color, project, classroom, weight)
+values  (1, 1, 'Algoritmos e Programação', 'green', 'Projeto Final', 'Lab 101', 10),
+        (2, 1, 'Banco de Dados', 'blue', 'Sistema Web', 'Sala 203', 9),
+        (3, 1, 'Engenharia de Software', 'blue', 'App Mobile', 'Sala 305', 8);
+
+-- Inserindo horários das disciplinas
+insert into beezer.discipline_schedule (idDisciplineSchedule, idDiscipline, day, startTime, endTime)
+values  (1, 1, 'Segunda-feira', '08:00:00', '10:00:00'),
+        (2, 1, 'Quarta-feira', '08:00:00', '10:00:00'),
+        (3, 2, 'Terça-feira', '08:00:00', '10:00:00'),
+        (4, 2, 'Quinta-feira', '08:00:00', '10:00:00'),
+        (5, 3, 'Quarta-feira', '10:00:00', '12:00:00');
 
 -- Inserindo tarefas
 insert into beezer.task (idTask, idDiscipline, name, type, estimatedHours, dueDate, status, weight)

@@ -4,7 +4,7 @@ const XIcon = () => (
   </svg>
 )
 
-export const ModalShell = ({ title, onClose, children, maxWidth = "max-w-md", subtitle }) => (
+export const ModalShell = ({ title, onClose, children, footer, maxWidth = "max-w-md", subtitle }) => (
   <div
     className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
     onClick={onClose}
@@ -12,11 +12,11 @@ export const ModalShell = ({ title, onClose, children, maxWidth = "max-w-md", su
     aria-modal="true"
   >
     <div
-      className={`relative bg-white rounded-2xl shadow-2xl border border-gray-100 w-full ${maxWidth} max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+      className={`relative bg-white rounded-2xl shadow-2xl border border-gray-100 w-full ${maxWidth} max-h-[90vh] flex flex-col`}
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Header */}
-      <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-gray-100">
+      {/* Header — always visible */}
+      <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-gray-100 flex-shrink-0">
         <div>
           <h2 className="text-base font-bold text-gray-800">{title}</h2>
           {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
@@ -32,10 +32,17 @@ export const ModalShell = ({ title, onClose, children, maxWidth = "max-w-md", su
         )}
       </div>
 
-      {/* Body */}
-      <div className="px-6 py-5">
+      {/* Body — scrollable */}
+      <div className="px-6 py-5 overflow-y-auto flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {children}
       </div>
+
+      {/* Footer — always visible */}
+      {footer && (
+        <div className="px-6 pb-5 pt-3 border-t border-gray-100 flex-shrink-0">
+          {footer}
+        </div>
+      )}
     </div>
   </div>
 )

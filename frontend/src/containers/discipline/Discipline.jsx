@@ -124,7 +124,7 @@ const Discipline = ({ disciplineData, onRefresh, selectedDate }) => {
   const [modalType, setModalType] = useState('Trabalho')
   const [selectedIdTask, setSelectedIdTask] = useState(null)
 
-  const { name, color, project, classroom, day, startTime, endTime, weight, idDiscipline } = disciplineData
+  const { name, color, project, classroom, weight, idDiscipline, schedules = [] } = disciplineData
 
   const fetchTasks = async () => {
     try {
@@ -197,9 +197,7 @@ const Discipline = ({ disciplineData, onRefresh, selectedDate }) => {
           project={project}
           weight={weight}
           classroom={classroom}
-          day={day}
-          startTime={startTime}
-          endTime={endTime}
+          schedules={schedules}
         />
 
         <div

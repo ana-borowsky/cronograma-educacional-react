@@ -132,43 +132,46 @@ values  (1, 1, 'Segunda-feira', '08:00:00', '10:00:00'),
         (4, 2, 'Quinta-feira', '08:00:00', '10:00:00'),
         (5, 3, 'Quarta-feira', '10:00:00', '12:00:00');
 
+-- @ws = segunda-feira da semana atual (relativo ao dia em que o script roda)
+SET @ws = DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY);
+
 -- Inserindo tarefas
 insert into beezer.task (idTask, idDiscipline, name, type, estimatedHours, dueDate, status, weight)
-values  (1, 1, 'Prova Parcial 1', 'Prova', '02:00:00', '2025-11-17', 'Pendente', 10),
-        (2, 1, 'Trabalho de Ordenação', 'Trabalho', '08:00:00', '2025-11-17', 'Pendente', 8),
-        (3, 1, 'Lista de Exercícios 3', 'Trabalho', '04:00:00', '2025-11-17', 'Pendente', 5),
-        (4, 1, 'Prova Final - Estruturas de Dados', 'Prova', '03:00:00', '2025-12-18', 'Pendente', 10),
-        (5, 1, 'Trabalho Prático - Recursividade', 'Trabalho', '08:00:00', '2025-11-17', 'Pendente', 7),
-        (6, 1, 'Prova Parcial 2 - Vetores e Matrizes', 'Prova', '02:00:00', '2025-11-24', 'Pendente', 10),
-        (7, 2, 'Modelagem de Dados', 'Trabalho', '10:00:00', '2025-11-26', 'Pendente', 9),
-        (8, 2, 'Prova de SQL', 'Prova', '02:00:00', '2025-11-25', 'Pendente', 10),
-        (9, 2, 'Prova Prática - Joins e Views', 'Prova', '03:00:00', '2025-12-24', 'Pendente', 10),
-        (10, 2, 'Projeto Físico - Índices e Procedures', 'Trabalho', '12:00:00', '2025-12-28', 'Pendente', 9),
-        (11, 2, 'Trabalho Conceitual - Transações (ACID)', 'Trabalho', '06:00:00', '2025-11-18', 'Pendente', 6),
-        (12, 2, 'Prova Parcial 1 - MER/DER', 'Prova', '02:00:00', '2025-11-19', 'Pendente', 10),
-        (13, 3, 'Documentação do Projeto', 'Trabalho', '12:00:00', '2025-11-28', 'Pendente', 7),
-        (14, 3, 'Apresentação Seminário', 'Trabalho', '06:00:00', '2025-11-26', 'Pendente', 8),
-        (15, 3, 'Trabalho - Requisitos Funcionais (RF)', 'Trabalho', '10:00:00', '2025-11-27', 'Pendente', 8),
-        (16, 3, 'Prova Conceitual - Métodos Ágeis (Scrum)', 'Prova', '02:00:00', '2025-11-19', 'Pendente', 10),
-        (17, 3, 'Prova de Modelagem de Diagrama de Classes', 'Prova', '02:00:00', '2025-11-18', 'Pendente', 10),
-        (18, 3, 'Prova de Modelagem de Casos de Uso', 'Prova', '02:00:00', '2025-11-17', 'Pendente', 10);
-        
--- Inserindo planejamentos
+values  (1,  1, 'Prova Parcial 1',                          'Prova',    '02:00:00', @ws,                               'Pendente', 10),
+        (2,  1, 'Trabalho de Ordenação',                    'Trabalho', '08:00:00', @ws,                               'Pendente',  8),
+        (3,  1, 'Lista de Exercícios 3',                    'Trabalho', '04:00:00', @ws,                               'Pendente',  5),
+        (4,  1, 'Prova Final - Estruturas de Dados',        'Prova',    '03:00:00', DATE_ADD(@ws, INTERVAL 26 DAY),    'Pendente', 10),
+        (5,  1, 'Trabalho Prático - Recursividade',         'Trabalho', '08:00:00', @ws,                               'Pendente',  7),
+        (6,  1, 'Prova Parcial 2 - Vetores e Matrizes',     'Prova',    '02:00:00', DATE_ADD(@ws, INTERVAL  7 DAY),    'Pendente', 10),
+        (7,  2, 'Modelagem de Dados',                       'Trabalho', '10:00:00', DATE_ADD(@ws, INTERVAL  9 DAY),    'Pendente',  9),
+        (8,  2, 'Prova de SQL',                             'Prova',    '02:00:00', DATE_ADD(@ws, INTERVAL  8 DAY),    'Pendente', 10),
+        (9,  2, 'Prova Prática - Joins e Views',            'Prova',    '03:00:00', DATE_ADD(@ws, INTERVAL 32 DAY),    'Pendente', 10),
+        (10, 2, 'Projeto Físico - Índices e Procedures',    'Trabalho', '12:00:00', DATE_ADD(@ws, INTERVAL 36 DAY),    'Pendente',  9),
+        (11, 2, 'Trabalho Conceitual - Transações (ACID)',  'Trabalho', '06:00:00', DATE_ADD(@ws, INTERVAL  1 DAY),    'Pendente',  6),
+        (12, 2, 'Prova Parcial 1 - MER/DER',               'Prova',    '02:00:00', DATE_ADD(@ws, INTERVAL  2 DAY),    'Pendente', 10),
+        (13, 3, 'Documentação do Projeto',                  'Trabalho', '12:00:00', DATE_ADD(@ws, INTERVAL 11 DAY),    'Pendente',  7),
+        (14, 3, 'Apresentação Seminário',                   'Trabalho', '06:00:00', DATE_ADD(@ws, INTERVAL  9 DAY),    'Pendente',  8),
+        (15, 3, 'Trabalho - Requisitos Funcionais (RF)',    'Trabalho', '10:00:00', DATE_ADD(@ws, INTERVAL 10 DAY),    'Pendente',  8),
+        (16, 3, 'Prova Conceitual - Métodos Ágeis (Scrum)','Prova',    '02:00:00', DATE_ADD(@ws, INTERVAL  2 DAY),    'Pendente', 10),
+        (17, 3, 'Prova de Modelagem de Diagrama de Classes','Prova',   '02:00:00', DATE_ADD(@ws, INTERVAL  1 DAY),    'Pendente', 10),
+        (18, 3, 'Prova de Modelagem de Casos de Uso',      'Prova',    '02:00:00', @ws,                               'Pendente', 10);
+
+-- Inserindo planejamentos (sessões de estudo distribuídas pela semana atual)
 insert into beezer.planning (idPlanning, idTask, executionDate, startTime, endTime, finalWeight)
-values  (1, 4, '2025-11-17', '14:00:00', '15:00:00', 90),
-        (2, 11, '2025-11-17', '20:00:00', '22:00:00', 92),
-        (3, 17, '2025-11-17', '22:00:00', '23:00:00', 92),
-		(4, 12, '2025-11-18', '13:00:00', '15:00:00', 90),
-        (5, 16, '2025-11-18', '16:00:00', '18:00:00', 92), 
-		(6, 1, '2025-11-19', '07:00:00', '08:00:00', 90),
-        (7, 9, '2025-11-19', '15:00:00', '17:00:00', 90),
-        (8, 8, '2025-11-20', '10:00:00', '12:00:00', 92),
-		(9, 7, '2025-11-20', '14:00:00', '16:00:00', 90),
-        (10, 14, '2025-11-20', '18:00:00', '20:00:00', 92),
-        (11, 15, '2025-11-21', '20:00:00', '21:00:00', 92),
-		(12, 13, '2025-11-22', '18:00:00', '21:00:00', 90),
-        (13, 10, '2025-11-23', '15:00:00', '16:00:00', 92),
-        (14, 8, '2025-11-23', '20:00:00', '21:00:00', 92);
+values  (1,  4,  @ws,                              '14:00:00', '15:00:00', 90),
+        (2,  11, @ws,                              '20:00:00', '22:00:00', 92),
+        (3,  17, @ws,                              '22:00:00', '23:00:00', 92),
+        (4,  12, DATE_ADD(@ws, INTERVAL 1 DAY),   '13:00:00', '15:00:00', 90),
+        (5,  16, DATE_ADD(@ws, INTERVAL 1 DAY),   '16:00:00', '18:00:00', 92),
+        (6,  1,  DATE_ADD(@ws, INTERVAL 2 DAY),   '07:00:00', '08:00:00', 90),
+        (7,  9,  DATE_ADD(@ws, INTERVAL 2 DAY),   '15:00:00', '17:00:00', 90),
+        (8,  8,  DATE_ADD(@ws, INTERVAL 3 DAY),   '10:00:00', '12:00:00', 92),
+        (9,  7,  DATE_ADD(@ws, INTERVAL 3 DAY),   '14:00:00', '16:00:00', 90),
+        (10, 14, DATE_ADD(@ws, INTERVAL 3 DAY),   '18:00:00', '20:00:00', 92),
+        (11, 15, DATE_ADD(@ws, INTERVAL 4 DAY),   '20:00:00', '21:00:00', 92),
+        (12, 13, DATE_ADD(@ws, INTERVAL 5 DAY),   '18:00:00', '21:00:00', 90),
+        (13, 10, DATE_ADD(@ws, INTERVAL 6 DAY),   '15:00:00', '16:00:00', 92),
+        (14, 8,  DATE_ADD(@ws, INTERVAL 6 DAY),   '20:00:00', '21:00:00', 92);
 
 -- Inserindo agendamentos
 insert into beezer.schedule (idSchedule, idUser, idPlanning)

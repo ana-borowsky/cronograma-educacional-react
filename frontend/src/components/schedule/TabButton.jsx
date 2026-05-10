@@ -5,17 +5,14 @@ export const TabButton = ({ tabId, children, activeTab, setActiveTab }) => {
     <button
       onClick={() => setActiveTab(tabId)}
       className={`
-        relative z-10 text-lg font-bold px-4 pt-3 pb-2 transition duration-200 ease-in-out cursor-pointer
+        text-sm font-medium px-4 py-1.5 rounded-full transition duration-200 ease-in-out cursor-pointer
         ${isActive
-          ? 'text-neutral-600 bg-neutral-300 border-t border-l border-r border-neutral-400 rounded-t-lg'
-          : 'text-neutral-400 hover:text-white hover:bg-neutral-400 border-b border-transparent'
+          ? 'bg-gray-100 text-gray-800 border border-gray-300'
+          : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
         }
       `}
     >
       {children}
-      {isActive && (
-        <span className="absolute bottom-[-2px] left-0 w-full h-0.5 bg-neutral-300 z-20" aria-hidden="true"></span>
-      )}
     </button>
   )
 }

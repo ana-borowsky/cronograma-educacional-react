@@ -241,16 +241,16 @@ const Schedule = () => {
 
   return (
     <div className="w-2/3 flex flex-col gap-6">
-      <div className="bg-neutral-300 p-6 border border-neutral-400 rounded-lg flex-grow">
+      <div className="bg-white p-6 border border-gray-200 rounded-xl shadow-sm flex-grow">
 
-        <div className="flex mb-4 border-neutral-400 -mt-6 -mx-6 px-6 pt-6 ">
-          <div className="flex flex-row gap-0 border-b-2 border-neutral-400 w-full">
+        <div className="flex mb-4 -mt-6 -mx-6 px-6 pt-6">
+          <div className="flex flex-row gap-2 border-b border-gray-200 w-full pb-3">
             <TabButton tabId="agenda" activeTab={activeTab} setActiveTab={setActiveTab}>Agenda da semana</TabButton>
             <TabButton tabId="estudo" activeTab={activeTab} setActiveTab={setActiveTab}>Horários de estudo</TabButton>
           </div>
         </div>
 
-        <div className="flex items-center justify-between mb-4 bg-neutral-200 rounded-lg h-12">
+        <div className="flex items-center justify-between mb-4 bg-gray-50 border border-gray-100 rounded-lg h-12">
           <Button onClick={handlePrevWeek} variant="ghost" className="text-neutral-600" aria-label="Semana anterior" disabled={isLoading}>
             <ChevronLeft />
           </Button>
@@ -269,18 +269,18 @@ const Schedule = () => {
           <p className="text-neutral-500 text-center py-10">Carregando...</p>
         ) : (
           <div
-            className="calendar-grid gap-px grid bg-neutral-400 border border-neutral-400 rounded-lg overflow-hidden relative"
+            className="calendar-grid gap-px grid bg-gray-200 border border-gray-200 rounded-lg overflow-hidden relative"
             style={{
               gridTemplateColumns: `80px repeat(${daysOfWeek.length}, 1fr)`,
               gridTemplateRows: `auto repeat(${totalGridSlots}, 40px)`,
             }}
           >
-            <div className="day-label bg-neutral-300 text-neutral-600 font-bold p-2 text-sm" style={{ gridColumn: 1, gridRow: 1 }}>Hora</div>
-            
+            <div className="day-label bg-gray-50 text-gray-600 font-bold p-2 text-sm" style={{ gridColumn: 1, gridRow: 1 }}>Hora</div>
+
             {daysOfWeek.map((day, dayIndex) => (
               <div
                 key={day}
-                className={`day-label bg-neutral-300 text-neutral-600 font-bold p-2 text-center text-sm ${dayIndex >= 5 ? 'text-white' : ''}`}
+                className={`day-label bg-gray-50 text-gray-600 font-bold p-2 text-center text-sm ${dayIndex >= 5 ? 'text-gray-400' : ''}`}
                 style={{ gridColumn: dayIndex + 2, gridRow: 1 }}
               >
                 {day}
@@ -290,7 +290,7 @@ const Schedule = () => {
             {timeSlots.map((time, timeIndex) => (
               <div
                 key={time}
-                className="time-slot bg-neutral-300 text-neutral-500 text-xs font-semibold p-1 text-center border-neutral-400 flex items-center justify-center"
+                className="time-slot bg-gray-50 text-gray-400 text-xs font-semibold p-1 text-center flex items-center justify-center"
                 style={{ gridRow: timeIndex + 2, gridColumn: 1 }}
               >
                 {time}
@@ -298,7 +298,7 @@ const Schedule = () => {
             ))}
 
             <div
-              className="time-slot bg-neutral-300 text-neutral-500 text-xs font-semibold p-1 text-center border-neutral-400 flex items-center justify-center"
+              className="time-slot bg-gray-50 text-gray-400 text-xs font-semibold p-1 text-center flex items-center justify-center"
               style={{ gridRow: totalGridRows, gridColumn: 1 }}
             >
               00:00

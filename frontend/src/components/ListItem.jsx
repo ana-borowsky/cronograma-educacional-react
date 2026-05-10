@@ -14,8 +14,8 @@ const PencilIcon = () => (
 )
 
 const borderColors = {
-  green: "border-green-600",
-  blue: "border-blue-600",
+  green: "border-l-green-500",
+  blue: "border-l-blue-500",
 }
 
 export function ListItem({
@@ -43,9 +43,9 @@ export function ListItem({
   return (
     <div
       className={cn(
-        "relative bg-neutral-100 rounded-md border-l-4 transition duration-200 hover:scale-102 w-full",
-        borderColors[borderColor] || "border-neutral-400",
-        isCompleted ? "border-neutral-400 bg-neutral-200" : "",
+        "relative bg-white rounded-xl border border-gray-100 border-l-4 shadow-sm transition duration-200 hover:shadow-md w-full",
+        borderColors[borderColor] || "border-l-gray-300",
+        isCompleted ? "opacity-60" : "",
         "p-2"
       )}
       onMouseEnter={() => setIsHovered(true)}
@@ -62,8 +62,8 @@ export function ListItem({
           <Label
             htmlFor={`checkbox-${id}`}
             className={cn(
-              "flex-grow cursor-pointer",
-              isCompleted ? "line-through opacity-70 text-neutral-400" : "text-neutral-400",
+              "flex-grow cursor-pointer text-gray-700",
+              isCompleted ? "line-through text-gray-400" : "",
               isExpanded ? "whitespace-normal" : "truncate"
             )}
             onClick={() => setIsExpanded(!isExpanded)}
@@ -80,12 +80,8 @@ export function ListItem({
                 size="icon"
                 className={cn(
                   "absolute right-0 ml-1 hover:cursor-pointer transition-colors duration-200",
-
-                  "text-neutral-400 hover:text-yellow-600 bg-neutral-100",
-
-                  isCompleted
-                    ? "bg-neutral-200 hover:bg-neutral-200"
-                    : ""
+                  "text-gray-400 hover:text-yellow-600 bg-white",
+                  isCompleted ? "bg-white hover:bg-white" : ""
                 )}
                 onClick={() => onEdit && onEdit(taskData)}
                 title="Editar trabalho"

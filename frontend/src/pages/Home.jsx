@@ -132,11 +132,11 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="lg:w-1/2 p-6 hover:bg-neutral-200  bg-neutral-300 rounded-xl border border-neutral-400 relative min-h-[300px] ransition duration-300 hover:scale-102">
+          <div className="lg:w-1/2 p-6 hover:bg-gray-50 bg-white rounded-xl border border-gray-200 shadow-sm relative min-h-[300px] transition duration-300 hover:scale-102">
             <div className="absolute top-4 left-7 mt-4 text-sm text-neutral-800 font-bold flex items-center gap-1">
               <Clock /> Cronograma otimizado por I.A.
             </div>
-            <div className="h-64 bg-neutral-300 rounded-lg flex items-center justify-center p-2 mt-8">
+            <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center p-2 mt-8">
 
               <div className="grid grid-cols-5 gap-1 w-full h-full text-[9px] font-semibold">
                 {['SEG', 'TER', 'QUA', 'QUI', 'SEX'].map((day, i) => (
@@ -213,7 +213,7 @@ const Home = () => {
                 style={{ width: '170px', height: 'auto' }}
                 className="-mb-1"
               />
-              <div className="bg-neutral-300 hover:bg-neutral-200 p-10 rounded-lg border border-neutral-400 h-80 ransition duration-300 hover:scale-102">
+              <div className="bg-white hover:bg-gray-50 p-10 rounded-xl border border-gray-200 shadow-sm h-80 transition duration-300 hover:scale-102">
                 <h3 className="text-2xl font-bold text-neutral-600 mb-12 flex items-center gap-2">
                   <CheckCircle /> Ciclo de revisão e conclusão
                 </h3>
@@ -252,7 +252,7 @@ const Home = () => {
           />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-40">
 
-            <div className="feature-card bg-neutral-300 p-10 rounded-lg border-l-4 border-green-600 hover:bg-neutral-200 transition duration-300 hover:scale-102">
+            <div className="feature-card bg-white p-10 rounded-xl border border-gray-200 border-l-4 border-l-green-500 shadow-sm hover:bg-gray-50 transition duration-300 hover:scale-102">
               <h3 className="text-2xl font-bold text-neutral-600 mb-4 flex items-center gap-2">
                 <Zap className="h-6 w-6 text-yellow-600" /> Otimização por prioridade
               </h3>
@@ -270,7 +270,7 @@ const Home = () => {
               </ul>
             </div>
 
-            <div className="feature-card bg-neutral-300 p-10 rounded-lg border-l-4 border-blue-600 hover:bg-neutral-200 transition duration-300 hover:scale-102">
+            <div className="feature-card bg-white p-10 rounded-xl border border-gray-200 border-l-4 border-l-blue-500 shadow-sm hover:bg-gray-50 transition duration-300 hover:scale-102">
               <h3 className="text-2xl font-bold text-neutral-600 mb-4 flex items-center gap-2">
                 <Clock className="h-6 w-6 text-blue-500" /> Gestão de tempo livre
               </h3>
@@ -284,7 +284,7 @@ const Home = () => {
               </ul>
             </div>
 
-            <div className="feature-card bg-neutral-300 p-10 rounded-lg border-l-4 border-red-600 hover:bg-neutral-200 transition duration-300 hover:scale-102">
+            <div className="feature-card bg-white p-10 rounded-xl border border-gray-200 border-l-4 border-l-red-500 shadow-sm hover:bg-gray-50 transition duration-300 hover:scale-102">
               <h3 className="text-2xl font-bold text-neutral-600 mb-4 flex items-center gap-2">
                 <DatasetIcon className="h-6 w-6" /> Sua rotina facilitada
               </h3>

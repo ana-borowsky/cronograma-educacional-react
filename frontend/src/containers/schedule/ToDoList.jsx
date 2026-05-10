@@ -115,7 +115,7 @@ const ToDoList = () => {
   };
 
   return (
-    <div className="w-1/3 flex-grow p-6 bg-neutral-300 border border-neutral-400 rounded-lg">
+    <div className="w-1/3 flex-grow p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
       <div className="text-neutral-600 flex justify-center mb-4">
         <DateTitle
           currentDate={formatDateForDisplay(currentDate)}

@@ -1,13 +1,13 @@
 export const GridSlot = ({ slotKey, dayIndex, timeIndex, isSelected, activeTab, handleSlotClick }) => {
   const isStudyMode = activeTab === 'estudo'
 
-  let bgColor = 'bg-neutral-100'
+  let bgColor = 'bg-white'
   let cursor = isStudyMode ? 'cursor-pointer' : ''
 
   if (isStudyMode && isSelected) {
-    bgColor = 'bg-neutral-400 hover:bg-green-600'
+    bgColor = 'bg-gray-300 hover:bg-green-500'
   } else if (isStudyMode) {
-    bgColor = 'bg-neutral-100 hover:bg-neutral-200/50'
+    bgColor = 'bg-white hover:bg-gray-50'
   }
 
   return (

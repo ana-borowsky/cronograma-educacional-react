@@ -127,7 +127,7 @@ const Disciplines = () => {
         <div className="flex items-center justify-center gap-3">
           <button
             onClick={handlePrevDay}
-            className="p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition"
+            className="cursor-pointer p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition"
             aria-label="Dia anterior"
           >
             <ChevronLeftIcon />
@@ -141,10 +141,10 @@ const Disciplines = () => {
                   key={i}
                   onClick={() => setSelectedDate(new Date(date))}
                   className={`
-                    flex flex-col items-center px-4 py-2 rounded-xl transition duration-200 min-w-[64px]
+                    cursor-pointer flex flex-col items-center px-4 py-2 rounded-xl transition duration-200 min-w-[64px]
                     ${isSelected
-                      ? 'border-2 border-yellow-500'
-                      : 'border-2 border-transparent text-gray-400 hover:bg-gray-50'
+                      ? 'border border-yellow-500'
+                      : 'text-gray-400 hover:bg-gray-50'
                     }
                   `}
                 >
@@ -157,15 +157,6 @@ const Disciplines = () => {
                   <span className={`text-xs ${isSelected ? 'text-yellow-500' : 'text-gray-400'}`}>
                     {MONTH_ABBRS[date.getMonth()]}
                   </span>
-                  <div className="flex gap-0.5 mt-1 h-2">
-                    {isSelected && (
-                      <>
-                        <span className="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
-                      </>
-                    )}
-                  </div>
                 </button>
               )
             })}
@@ -173,7 +164,7 @@ const Disciplines = () => {
 
           <button
             onClick={handleNextDay}
-            className="p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition"
+            className="cursor-pointer p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition"
             aria-label="Próximo dia"
           >
             <ChevronRightIcon />
@@ -181,7 +172,7 @@ const Disciplines = () => {
 
           <button
             onClick={() => setSelectedDate(new Date())}
-            className="ml-2 px-4 py-1.5 text-sm font-medium border border-gray-300 rounded-full text-gray-600 hover:bg-gray-50 transition"
+            className="cursor-pointer ml-2 px-4 py-1.5 text-sm font-medium border border-gray-300 rounded-full text-gray-600 hover:bg-gray-50 transition"
           >
             Hoje
           </button>
@@ -195,7 +186,7 @@ const Disciplines = () => {
           <button
             onClick={() => setSelectedProject('all')}
             className={`
-              px-3 py-1 text-sm font-medium rounded-full border transition duration-200
+              cursor-pointer px-3 py-1 text-sm font-medium rounded-full border transition duration-200
               ${selectedProject === 'all'
                 ? 'bg-gray-900 text-white border-gray-900'
                 : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
@@ -209,7 +200,7 @@ const Disciplines = () => {
               key={name}
               onClick={() => setSelectedProject(selectedProject === name ? 'all' : name)}
               className={`
-                flex items-center gap-1.5 px-3 py-1 text-sm font-medium rounded-full border transition duration-200
+                cursor-pointer flex items-center gap-1.5 px-3 py-1 text-sm font-medium rounded-full border transition duration-200
                 ${selectedProject === name
                   ? 'bg-gray-900 text-white border-gray-900'
                   : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
@@ -257,7 +248,7 @@ const Disciplines = () => {
       {/* Floating Add Button — centered */}
       <button
         onClick={() => setIsAddDisciplineModalOpen(true)}
-        className="fixed bottom-8 left-1/2 -translate-x-1/2 w-14 h-14 bg-yellow-500 hover:bg-yellow-600 text-yellow-900 rounded-full shadow-xl flex items-center justify-center transition duration-200 hover:scale-105 z-20"
+        className="cursor-pointer fixed bottom-8 left-1/2 -translate-x-1/2 w-14 h-14 bg-yellow-500 hover:bg-yellow-600 text-yellow-900 rounded-full shadow-xl flex items-center justify-center transition duration-200 hover:scale-105 z-20"
         aria-label="Adicionar disciplina"
       >
         <PlusIcon />

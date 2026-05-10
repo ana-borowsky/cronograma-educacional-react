@@ -1,0 +1,41 @@
+const XIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+  </svg>
+)
+
+export const ModalShell = ({ title, onClose, children, maxWidth = "max-w-md", subtitle }) => (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    onClick={onClose}
+    role="dialog"
+    aria-modal="true"
+  >
+    <div
+      className={`relative bg-white rounded-2xl shadow-2xl border border-gray-100 w-full ${maxWidth} max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+      onClick={(e) => e.stopPropagation()}
+    >
+      {/* Header */}
+      <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-gray-100">
+        <div>
+          <h2 className="text-base font-bold text-gray-800">{title}</h2>
+          {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
+        </div>
+        {onClose && (
+          <button
+            onClick={onClose}
+            className="cursor-pointer p-1.5 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition flex-shrink-0 ml-4"
+            aria-label="Fechar"
+          >
+            <XIcon />
+          </button>
+        )}
+      </div>
+
+      {/* Body */}
+      <div className="px-6 py-5">
+        {children}
+      </div>
+    </div>
+  </div>
+)

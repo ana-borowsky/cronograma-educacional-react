@@ -1,14 +1,48 @@
-import { useEffect } from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ProjectStep } from "@/components/discipline/wizard/ProjectStep"
 import { DisciplineInputMethodStep } from "@/components/discipline/wizard/DisciplineInputMethodStep"
 import { DisciplineManualInputStep } from "@/components/discipline/wizard/DisciplineManualInputStep"
 import { DisciplineAInputStep } from "@/components/discipline/wizard/DisciplineAInputStep"
 import { Button } from "@/components/ui/button"
+import { ModalShell } from "@/components/ui/modal-shell"
 import { createDiscipline } from "@/lib/api/discipline"
 import { formatTimeForBackend } from "@/lib/utils"
 import { uploadFile } from "@/lib/api/gemini"
 import { useLoading } from "@/context/LoadingContext"
+
+const STEPS = [
+  { label: "Projeto" },
+  { label: "Método" },
+  { label: "Dados" },
+]
+
+const StepIndicator = ({ currentStep, total }) => (
+  <div className="flex items-center justify-center gap-2 mb-6">
+    {Array.from({ length: total }, (_, i) => {
+      const n = i + 1
+      const done = n < currentStep
+      const active = n === currentStep
+      return (
+        <div key={n} className="flex items-center gap-2">
+          <div className={`
+            flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold transition-all
+            ${done ? 'bg-yellow-500 text-yellow-900' : active ? 'bg-yellow-500 text-yellow-900 ring-4 ring-yellow-100' : 'bg-gray-100 text-gray-400'}
+          `}>
+            {done ? (
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            ) : n}
+          </div>
+          <span className={`text-xs font-medium ${active ? 'text-gray-700' : 'text-gray-400'}`}>
+            {STEPS[i].label}
+          </span>
+          {n < total && <div className={`w-8 h-px ${done ? 'bg-yellow-400' : 'bg-gray-200'}`} />}
+        </div>
+      )
+    })}
+  </div>
+)
 
 export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
   const { isLoading, setLoading } = useLoading()
@@ -28,14 +62,11 @@ export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
 
   useEffect(() => {
     document.body.style.overflow = "hidden"
+    return () => { document.body.style.overflow = "" }
   }, [])
 
   const handleOverlayClick = (e) => {
-    if (e.target != e.currentTarget) {
-      return
-    }
-
-    document.body.style.overflow = ""
+    if (e.target !== e.currentTarget) return
     onClose()
   }
 
@@ -44,7 +75,6 @@ export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
       alert("Preencha todos os campos")
       return
     }
-
     const payload = {
       ...disciplineData,
       project,
@@ -52,17 +82,9 @@ export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
       endTime: formatTimeForBackend(disciplineData.endTime),
       idUser,
     }
-
-    console.log("📦 Enviando payload:", payload)
-
     try {
       const response = await createDiscipline(payload)
-
       if (!response.ok) throw new Error("Erro ao salvar a disciplina.")
-
-      alert("Disciplina adicionada com sucesso!")
-
-      document.body.style.overflow = ""
       onRefresh()
       onClose()
     } catch (err) {
@@ -72,31 +94,22 @@ export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
 
   const saveFile = async () => {
     setLoading(true)
-    const reader = new FileReader();
-    reader.onload = function (event) {
-      const base64Data = event.target.result
-
-      const uploadPayload = {
-        file: base64Data,
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      upload({
+        file: event.target.result,
         filename: file.name,
         mimetype: file.type,
-        project
-      }
-
-      upload(uploadPayload)
+        project,
+      })
     }
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(file)
   }
 
-  const upload = async (file) => {
+  const upload = async (payload) => {
     try {
-      const response = await uploadFile(1, file)
-
+      const response = await uploadFile(1, payload)
       if (!response.ok) throw new Error("Erro ao salvar a disciplina.")
-
-      alert("Disciplina adicionada com sucesso!")
-
-      document.body.style.overflow = ""
       onRefresh()
       onClose()
     } catch (err) {
@@ -107,65 +120,46 @@ export const AddDisciplineModal = ({ idUser, onClose, onRefresh }) => {
   }
 
   const nextStep = () => {
-    if (step != 3) {
+    if (step < 3) {
       setStep(step + 1)
       return
     }
-
     disciplineInputMethod === "manual" ? saveManual() : saveFile()
   }
 
-  const validateDisciplineData = () => {
-    if (
-      !disciplineData.name ||
-      !disciplineData.classroom ||
-      !disciplineData.day ||
-      !disciplineData.startTime ||
-      !disciplineData.endTime ||
-      !disciplineData.weight ||
-      !disciplineData.color
-    ) {
-      return false
-    }
-
-    return true
-  }
+  const validateDisciplineData = () =>
+    !!(disciplineData.name && disciplineData.classroom && disciplineData.day &&
+       disciplineData.startTime && disciplineData.endTime && disciplineData.weight && disciplineData.color)
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-400/70 backdrop-blur-sm p-4"
-      onClick={handleOverlayClick}
-      aria-modal="true"
-      role="dialog"
-    >
-      <div
-        className="relative bg-neutral-300 rounded-lg border border-neutral-400 shadow-xl w-full max-w-md p-6 sm:p-8 transform transition-all max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h2 className="text-center text-neutral-600 text-2xl font-semibold mb-6">
-          Insira disciplinas
-        </h2>
-        <div className="text-center mb-4">
-          <p className="text-yellow-600 text-xl mb-2">
-            <span className={step == 1 && "font-bold"}>Passo 1</span> →
-            <span className={step == 2 && "font-bold"}>Passo 2</span> →
-            <span className={step == 3 && "font-bold"}>Passo 3</span>
-          </p>
-        </div>
+    <ModalShell title="Inserir disciplina" onClose={onClose}>
+      <StepIndicator currentStep={step} total={3} />
 
-        {step == 1 ? <ProjectStep selectedProject={project} onProjectSelected={setProject} /> : null}
-        {step == 2 ? <DisciplineInputMethodStep disciplineInputMethod={disciplineInputMethod} setDisciplineInputMethod={setDisciplineInputMethod} /> : null}
-        {step == 3 ?
-          disciplineInputMethod == "manual"
-            ? <DisciplineManualInputStep disciplineData={disciplineData} setDisciplineData={setDisciplineData} />
-            : <DisciplineAInputStep onFileSelected={setFile} />
-          : null}
+      {step === 1 && <ProjectStep selectedProject={project} onProjectSelected={setProject} />}
+      {step === 2 && <DisciplineInputMethodStep disciplineInputMethod={disciplineInputMethod} setDisciplineInputMethod={setDisciplineInputMethod} />}
+      {step === 3 && (
+        disciplineInputMethod === "manual"
+          ? <DisciplineManualInputStep disciplineData={disciplineData} setDisciplineData={setDisciplineData} />
+          : <DisciplineAInputStep onFileSelected={setFile} />
+      )}
 
-        <Button onClick={nextStep} type="submit" variant="yellow-primary" className="w-full flex-1 transition duration-200 mt-8">
-          {step == 3 ? "Enviar" : "Próximo"}
+      <div className="flex gap-3 mt-6">
+        {step > 1 && (
+          <Button type="button" variant="secondary" className="flex-1" onClick={() => setStep(step - 1)}>
+            Voltar
+          </Button>
+        )}
+        <Button
+          type="button"
+          variant="yellow-primary"
+          className={step > 1 ? "flex-1" : "w-full"}
+          onClick={nextStep}
+          disabled={isLoading}
+        >
+          {isLoading ? "Salvando..." : step === 3 ? "Enviar" : "Próximo"}
         </Button>
       </div>
-    </div>
+    </ModalShell>
   )
 }
 

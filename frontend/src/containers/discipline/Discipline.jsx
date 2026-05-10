@@ -54,7 +54,7 @@ const TaskCard = ({ task, onEdit, onStatusChange }) => {
         <button
           onClick={handleCheck}
           className={`
-            mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition
+            cursor-pointer mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition
             ${isCompleted ? 'bg-gray-300 border-gray-300' : 'border-gray-300 hover:border-gray-500'}
           `}
         >
@@ -80,7 +80,7 @@ const TaskCard = ({ task, onEdit, onStatusChange }) => {
 
         <button
           onClick={() => onEdit(task)}
-          className="text-gray-300 hover:text-yellow-500 transition flex-shrink-0 p-0.5"
+          className="cursor-pointer text-gray-300 hover:text-yellow-500 transition flex-shrink-0 p-0.5"
           title="Editar"
         >
           <PencilIcon />
@@ -162,7 +162,7 @@ const Discipline = ({ disciplineData, onRefresh, selectedDate }) => {
     <div className="w-72 flex-shrink-0 flex flex-col rounded-xl bg-gray-50 border border-gray-200">
       {/* Column Header */}
       <div
-        className="relative px-4 pt-4 pb-3 bg-white border-b border-gray-100 cursor-pointer group"
+        className="relative px-4 pt-4 pb-3 bg-white border-b border-gray-100 cursor-pointer group rounded-t-xl"
         onClick={() => setIsDisciplineModalOpen(true)}
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
@@ -193,14 +193,14 @@ const Discipline = ({ disciplineData, onRefresh, selectedDate }) => {
         <div className="flex gap-2">
           <button
             onClick={(e) => { e.stopPropagation(); handleOpenModal('Trabalho') }}
-            className="text-xs text-gray-400 hover:text-green-600 font-medium transition"
+            className="cursor-pointer text-xs text-gray-400 hover:text-green-600 font-medium transition"
             title="Adicionar trabalho"
           >
             + Trabalho
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); handleOpenModal('Prova') }}
-            className="text-xs text-gray-400 hover:text-blue-600 font-medium transition"
+            className="cursor-pointer text-xs text-gray-400 hover:text-blue-600 font-medium transition"
             title="Adicionar prova"
           >
             + Prova

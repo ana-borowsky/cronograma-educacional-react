@@ -1,338 +1,294 @@
-import { useState } from 'react';
-import { Button } from "@/components/ui/button"
-import Layout from "../components/layout/Layout"
-import { Link } from "react-router-dom"
-import LoginModal from "../components/LoginModal"
-import SignupModal from "../components/SignupModal"
-import Lottie from "lottie-react"
-import gatinhoBalao from "@/animations/gatinho_balao.json"
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import Lottie from 'lottie-react'
+import gatinhoBalao from '@/animations/gatinho_balao.json'
+import LoginModal from '../components/LoginModal'
+import SignupModal from '../components/SignupModal'
+import { useDarkMode } from '@/lib/useDarkMode'
 
-const DatasetIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" strokeWidth={2} stroke="currentColor" fill="none" className="h-6 w-6">
-    <path d="M0 0h24v24H0V0z" fill="none" />
-    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19V5h14v14H5zm2-10h2V7H7v2zm0 4h2v-2H7v2zm0 4h2v-2H7v2zm4-8h2V7h-2v2zm0 4h2v-2h-2v2zm0 4h2v-2h-2v2zm4-8h2V7h-2v2zm0 4h2v-2h-2v2z" stroke="none" fill="currentColor" />
+/* ── icons ─────────────────────────────────────────────────── */
+const Zap = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+  </svg>
+)
+const CalendarCheck = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-6 h-6">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+  </svg>
+)
+const Brain = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-6 h-6">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15m-9.75-4.5a2.25 2.25 0 01-2.25 2.25M15 10.5a2.25 2.25 0 01-2.25 2.25m0 0H9.75m2.25 2.25v4.5m0-4.5l-2.25 2.25M12 19.5h.008v.008H12V19.5z" />
+  </svg>
+)
+const Refresh = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-6 h-6">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
   </svg>
 )
 
-const NotificationsActiveIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" strokeWidth={2} stroke="currentColor" fill="none" className="h-5 w-5">
-    <path d="M0 0h24v24H0V0z" fill="none" />
-    <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.93 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" stroke="none" fill="currentColor" />
-    <circle cx="18" cy="8" r="4" fill="red" stroke="white" strokeWidth="1.5" />
-    <text x="18" y="9" textAnchor="middle" fontSize="10" fill="white" fontWeight="bold">!</text>
+const SunIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-4 h-4">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7z" />
+  </svg>
+)
+const MoonIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-4 h-4">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75 9.75 9.75 0 0 1 8.25 6a9.72 9.72 0 0 1 .75-3.752A9.753 9.753 0 0 0 3 12c0 5.385 4.365 9.75 9.75 9.75 4.592 0 8.464-3.172 9.502-7.498z" />
   </svg>
 )
 
-const AlarmIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" strokeWidth={2} stroke="currentColor" fill="none" className="h-5 w-5">
-    <path d="M0 0h24v24H0V0z" fill="none" />
-    <path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.61 1.86 2 5.71l1.29 1.53 4.59-3.85zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9-4.02-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7zm-1-8h2v4h-2zm0-6h2v2h-2z" stroke="none" fill="currentColor" />
-  </svg>
-)
+/* ── mini schedule visual ──────────────────────────────────── */
+const timeBlocks = [
+  [{ h: 'h-1/4', color: 'bg-blue-500', label: 'Leitura' }, { h: 'h-[10%]', color: 'bg-gray-200 dark:bg-gray-700' }, { h: 'h-1/3', color: 'bg-red-500', label: 'Estudo P1' }, { h: 'h-1/5', color: 'bg-green-500', label: 'Revisão' }],
+  [{ h: 'h-1/5', color: 'bg-blue-500', label: 'Algoritmos' }, { h: 'h-1/4', color: 'bg-red-500', label: 'Grafos' }, { h: 'h-[10%]', color: 'bg-gray-200 dark:bg-gray-700' }, { h: 'h-1/4', color: 'bg-green-500', label: 'Pesquisa' }],
+  [{ h: 'h-1/3', color: 'bg-red-500', label: 'I.C.' }, { h: 'h-1/5', color: 'bg-blue-500', label: 'Monitoria' }, { h: 'h-[10%]', color: 'bg-gray-200 dark:bg-gray-700' }, { h: 'h-1/4', color: 'bg-green-500', label: 'Lista' }],
+  [{ h: 'h-1/5', color: 'bg-blue-500', label: 'Rust' }, { h: 'h-1/4', color: 'bg-red-500', label: 'Pesquisa' }, { h: 'h-[10%]', color: 'bg-gray-200 dark:bg-gray-700' }, { h: 'h-1/3', color: 'bg-green-500', label: 'Revisão P2' }],
+  [{ h: 'h-1/4', color: 'bg-red-500', label: 'Estudo P1' }, { h: 'h-1/4', color: 'bg-blue-500', label: 'Trabalho' }, { h: 'h-[10%]', color: 'bg-gray-200 dark:bg-gray-700' }, { h: 'h-1/3', color: 'bg-green-500', label: 'Grafos' }],
+]
 
-const Zap = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
-const Clock = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-const BarChart3 = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6v7.5M9.75 21H12m0 0h2.25M12 21V9.75M8.25 21h7.5" /></svg>
-const CheckCircle = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-
-
+/* ── page ───────────────────────────────────────────────────── */
 const Home = () => {
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
-  const [isSignupModalOpen, setIsSignupModalOpen] = useState(false)
+  const [isLoginOpen, setIsLoginOpen] = useState(false)
+  const [isSignupOpen, setIsSignupOpen] = useState(false)
+  const [dark, setDark] = useDarkMode()
 
-  const openLoginModal = () => {
-    setIsSignupModalOpen(false)
-    setIsLoginModalOpen(true)
-  }
-  const closeLoginModal = () => setIsLoginModalOpen(false)
-
-  const openSignupModal = () => {
-    setIsLoginModalOpen(false)
-    setIsSignupModalOpen(true)
-  }
-  const closeSignupModal = () => setIsSignupModalOpen(false)
-
-  const switchToLogin = () => {
-    closeSignupModal()
-    openLoginModal()
-  }
-
-  const timeBlocks = [
-    // SEG
-    [
-      { h: 'h-1/4', color: 'bg-blue-600', label: 'Leitura' },
-      { h: 'h-[10%]', color: 'bg-neutral-400' },
-      { h: 'h-1/3', color: 'bg-red-600', label: 'Estudo P1' },
-      { h: 'h-[10%]', color: 'bg-neutral-400' },
-      { h: 'h-1/5', color: 'bg-green-600', label: 'Revisão Lógica' },
-    ],
-    // TER
-    [
-      { h: 'h-1/5', color: 'bg-blue-600', label: 'Estudar algoritmos' },
-      { h: 'h-1/4', color: 'bg-red-600', label: 'Trabalho de grafos' },
-      { h: 'h-[10%]', color: 'bg-neutral-400' },
-      { h: 'h-1/4', color: 'bg-green-600', label: 'Vídeo de pesquisa' },
-      { h: 'h-1/5', color: 'bg-blue-600', label: 'Estudo P1' },
-    ],
-    // QUA
-    [
-      { h: 'h-1/3', color: 'bg-red-600', label: 'Iniciação científica.' },
-      { h: 'h-1/5', color: 'bg-blue-600', label: 'Monitoria.' },
-      { h: 'h-[10%]', color: 'bg-neutral-400' },
-      { h: 'h-1/4', color: 'bg-green-600', label: 'Lista de algoritmos' },
-      { h: 'h-1/5', color: 'bg-blue-600', label: 'Estudar java.' },
-    ],
-    // QUI
-    [
-      { h: 'h-1/5', color: 'bg-blue-600', label: 'Trabalho de rust' },
-      { h: 'h-1/4', color: 'bg-red-600', label: 'Pesquisa.' },
-      { h: 'h-[10%]', color: 'bg-neutral-400' },
-      { h: 'h-1/3', color: 'bg-green-600', label: 'Revisão P2' },
-      { h: 'h-[10%]', color: 'bg-neutral-400' },
-    ],
-    // SEX
-    [
-      { h: 'h-1/4', color: 'bg-red-600', label: 'Estudo P1' },
-      { h: 'h-1/4', color: 'bg-blue-600', label: 'Trabalho de pesquisa' },
-      { h: 'h-[10%]', color: 'bg-neutral-400' },
-      { h: 'h-1/3', color: 'bg-green-600', label: 'Estudo grafos' },
-      { h: 'h-[10%]', color: 'bg-neutral-400' },
-    ]
-  ]
+  const openLogin = () => { setIsSignupOpen(false); setIsLoginOpen(true) }
+  const openSignup = () => { setIsLoginOpen(false); setIsSignupOpen(true) }
 
   return (
-    <Layout subtitle="A rotina que funciona">
-      <div className="max-w-[1600px] mx-auto p-5 space-y-16">
+    <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100">
 
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 pt-10">
-          <div className="lg:w-1/2">
-
-            <h1
-              className="text-6xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight 
-             bg-clip-text text-transparent 
-             bg-gradient-to-b from-yellow-400 to-orange-500 
-             drop-shadow-lg
-             [-webkit-text-stroke:2px_black]"
+      {/* ── Navbar ─────────────────────────────────────────── */}
+      <header className="fixed top-0 left-0 right-0 z-20 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+        <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
+          <Link to="/">
+            <img src="/assets/logo.svg" style={{ width: '80px', height: 'auto' }} alt="Beezer" />
+          </Link>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setDark(d => !d)}
+              className="cursor-pointer flex items-center justify-center w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 transition text-gray-500 dark:text-gray-400"
+              aria-label={dark ? 'Ativar modo claro' : 'Ativar modo escuro'}
             >
-              Domine seus estudos com o poder da I.A.
-            </h1>
-
-            <p className="font-semibold text-neutral-800 mb-14">
-              Beezer: A ferramenta definitiva que planeja, realoca e otimiza sua agenda acadêmica, garantindo que todas as suas tarefas sejam concluídas no prazo, sem sobrecarga.
-            </p>
-
-            <div className="flex gap-4">
-              <Button
-                size="xl"
-                variant="yellow-primary"
-                className="w-full text-lg font-semibold border border-neutral-400 transition duration-200"
-                onClick={openSignupModal}
-              >
-                Comece Grátis <Zap className="ml-2 h-5 w-5" />
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:w-1/2 p-6 hover:bg-neutral-200  bg-neutral-300 rounded-xl border border-neutral-400 relative min-h-[300px] ransition duration-300 hover:scale-102">
-            <div className="absolute top-4 left-7 mt-4 text-sm text-neutral-800 font-bold flex items-center gap-1">
-              <Clock /> Cronograma otimizado por I.A.
-            </div>
-            <div className="h-64 bg-neutral-300 rounded-lg flex items-center justify-center p-2 mt-8">
-
-              <div className="grid grid-cols-5 gap-1 w-full h-full text-[9px] font-semibold">
-                {['SEG', 'TER', 'QUA', 'QUI', 'SEX'].map((day, i) => (
-                  <div key={day} className="flex flex-col">
-                    <div className="text-neutral-800 text-center mb-1 text-xs">{day}</div>
-                    <div className="flex-grow flex flex-col justify-start space-y-0.5">
-                      {timeBlocks[i].map((block, index) => (
-                        <div key={index} className={`${block.h} ${block.color} text-white flex items-center justify-center rounded-sm px-0.5 whitespace-nowrap overflow-hidden text-center`}>
-                          {block.label}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="text-center text-xs text-neutral-800 mt-3">Visualização semanal otimizada por I.A. (totalmente alocada)</p>
+              {dark ? <SunIcon /> : <MoonIcon />}
+            </button>
+            <button
+              onClick={openLogin}
+              className="cursor-pointer text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition px-3 py-1.5"
+            >
+              Entrar
+            </button>
+            <button
+              onClick={openSignup}
+              className="cursor-pointer flex items-center gap-1.5 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-yellow-900 font-semibold text-sm rounded-full transition"
+            >
+              Começar grátis
+            </button>
           </div>
         </div>
+      </header>
 
-        <div className="pt-10 mt-30">
-          <h2 className="text-5xl font-bold text-neutral-800 text-center  pb-4">
-            Como Beezer transforma sua jornada
-          </h2>
+      {/* ── Hero ───────────────────────────────────────────── */}
+      <section className="pt-32 pb-24 px-6 flex flex-col items-center text-center">
+        <img
+          src="/assets/logo.svg"
+          style={{ width: '340px', height: 'auto' }}
+          alt="Beezer"
+          className="mb-10"
+        />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 -mt-10">
-            
-            <div className="col-span-2">
-              <h3 className="text-2xl font-bold text-neutral-700 mb-4 mt-25 flex items-center gap-2">
-                <DatasetIcon className="text-yellow-600" /> Otimização inteligente de tempo
-              </h3>
-              <p className="text-neutral-800 mb-6">Veja a diferença entre a alocação manual e o planejamento do Beezer:</p>
+        <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-gray-900 dark:text-white max-w-2xl mb-6">
+          Domine seus estudos.<br />
+          <span className="text-yellow-500">No prazo, sem estresse.</span>
+        </h1>
 
-              <div className="h-40 p-1">
+        <p className="text-lg text-gray-400 max-w-lg mb-10 leading-relaxed">
+          Inteligência artificial que planeja, realoca e otimiza sua agenda acadêmica — para que você foque no que importa.
+        </p>
 
-                <div className="mb-4">
-                  <p className="font-semibold text-neutral-800 mb-8">Seu planejamento manual</p>
-                  <div className="flex space-x-4 justify-center">
-                    <img
-                      src="/assets/gatinho_rosto_triste.svg"
-                      style={{ width: '100px', height: '100px' }}
-                      className="-mt-6"
-                    />
-                    <div className="flex h-12 w-full relative hover:scale-102 transition duration-300">
-                      <div className="bg-red-700 w-[20%] rounded-l-md" title="Tempo Alocado"></div>
-                      <div className="bg-red-900 w-[80%] rounded-r-md" title="Tempo Restante Necessário"></div>
-                      <span className="absolute left-0 top-0 h-full flex items-center pl-2 text-white text-xs">20% Alocado</span>
-                    </div>
-                  </div>
-                    <p className="text-sm text-neutral-700 mt-2">Tarefas mal-feitas ou não feitas. Falta de tempo e sobrecarga. </p>
-                  
-                </div>
-                
-                <div>
-                  <p className="font-semibold text-neutral-800 mt-8 mb-8">Planejamento Beezer (Otimizado por I.A.)</p>
-                  <div className="flex space-x-4 justify-center">
-                  <img
-                    src="/assets/gatinho_rosto_feliz.svg"
-                    style={{ width: '100px', height: '100px' }}
-                    className="-mt-6"
-                  />
-                  <div className="flex h-12 w-full relative">
-                    <div className="bg-green-600 w-full rounded-md ransition duration-300 hover:scale-102" title="100% de Alocação Otimizada"></div>
-                    <span className="absolute left-0 top-0 h-full flex items-center pl-2 text-white text-xs">100% Otimizado</span>
-                  </div>
-                  </div>
-                  <p className="text-sm text-neutral-700 mt-2">Todas as tarefas concluídas no prazo.</p>
-                </div>
-              </div>
-            </div>
-            <div className="flex mx-auto flex-col justify-center items-center mt-20">
-              <img
-                src="/assets/gatinho_rostinho_cortado.svg"
-                style={{ width: '170px', height: 'auto' }}
-                className="-mb-1"
-              />
-              <div className="bg-neutral-300 hover:bg-neutral-200 p-10 rounded-lg border border-neutral-400 h-80 ransition duration-300 hover:scale-102">
-                <h3 className="text-2xl font-bold text-neutral-600 mb-12 flex items-center gap-2">
-                  <CheckCircle /> Ciclo de revisão e conclusão
-                </h3>
-
-                <ul className="space-y-4 list-disc marker:text-yellow-600 ml-5">
-
-                  <li className="text-2xl text-neutral-600">
-                    <span className="text-sm">
-                      <p className="font-semibold text-neutral-800">Confirmação diária:</p>
-                      <p className="text-sm text-neutral-600">Marque as atividades que realizou durante o dia.</p>
-                    </span>
-                  </li>
-
-                  <li className="text-2xl text-neutral-600">
-                    <span className="text-sm">
-                      <p className="font-semibold text-neutral-800">Realocação imediata:</p>
-                      <p className="text-sm text-neutral-600">Se uma tarefa falhar, a I.A. a realoca na agenda pra você.</p>
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="pt-10">
-          
-          <h2 className="text-5xl font-bold text-neutral-800 text-center pb-4 mt-10 -mb-20">
-            Funcionalidades essenciais
-          </h2>
-
-          <img
-            src="/assets/gatinho_esq.svg"
-            style={{ width: '200px', height: 'auto' }}
-            className="ml-300"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-40">
-
-            <div className="feature-card bg-neutral-300 p-10 rounded-lg border-l-4 border-green-600 hover:bg-neutral-200 transition duration-300 hover:scale-102">
-              <h3 className="text-2xl font-bold text-neutral-600 mb-4 flex items-center gap-2">
-                <Zap className="h-6 w-6 text-yellow-600" /> Otimização por prioridade
-              </h3>
-
-              <ul className="list-disc marker:text-yellow-600 ml-5">
-                <li className="text-2xl text-neutral-600">
-                  <span className="text-sm">Defina o nível de dificuldade de cada atividade.</span>
-                </li>
-                <li className="text-2xl text-neutral-600">
-                  <span className="text-sm">Coloque o tempo que levará para fazer a atividade e a data de entrega.</span>
-                </li>
-                <li className="text-2xl text-neutral-600">
-                  <span className="text-sm">A I.A. usa a prioridade da matéria para garantir que as mais importantes tenham tempo suficiente alocado.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="feature-card bg-neutral-300 p-10 rounded-lg border-l-4 border-blue-600 hover:bg-neutral-200 transition duration-300 hover:scale-102">
-              <h3 className="text-2xl font-bold text-neutral-600 mb-4 flex items-center gap-2">
-                <Clock className="h-6 w-6 text-blue-500" /> Gestão de tempo livre
-              </h3>
-              <ul className="list-disc marker:text-yellow-600 ml-5">
-                <li className="text-2xl text-neutral-600">
-                  <span className="text-sm">Defina seus horários de de estudo, permitindo que o Beezer preencha-os de forma eficiente e otimizada.</span>
-                </li>
-                <li className="text-2xl text-neutral-600">
-                  <span className="text-sm">Você pode mudar facilmente para cada semana, adaptando-se às suas necessidades.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="feature-card bg-neutral-300 p-10 rounded-lg border-l-4 border-red-600 hover:bg-neutral-200 transition duration-300 hover:scale-102">
-              <h3 className="text-2xl font-bold text-neutral-600 mb-4 flex items-center gap-2">
-                <DatasetIcon className="h-6 w-6" /> Sua rotina facilitada
-              </h3>
-              <ul className="list-disc marker:text-yellow-600 ml-5">
-                <li className="text-2xl text-neutral-600">
-                  <span className="text-sm">Do caos ao controle em poucos cliques.</span>
-                </li>
-                <li className="text-2xl text-neutral-600">
-                  <span className="text-sm">Sua rotina otimizada de forma inteligente e eficiente.</span>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-        </div>
-        <div className="flex justify-center items-center mb-30 flex-col -mt-20">
-
-          <Lottie
-            animationData={gatinhoBalao}
-            loop={true}
-            className="w-100"
-            autoplay
-          />
-          <Button
-            size="xl"
-            variant="yellow-primary"
-            className="w-[500px] text-lg font-semibold border border-neutral-400 transition duration-200"
-            onClick={openSignupModal}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={openSignup}
+            className="cursor-pointer flex items-center gap-2 px-7 py-3.5 bg-yellow-500 hover:bg-yellow-600 text-yellow-900 font-bold text-base rounded-full shadow-md hover:shadow-lg transition duration-200"
           >
-            Comece Grátis <Zap className="ml-2 h-5 w-5" />
-          </Button>          
+            <Zap /> Comece grátis
+          </button>
+          <button
+            onClick={openLogin}
+            className="cursor-pointer px-7 py-3.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-medium text-base border border-gray-200 dark:border-gray-700 rounded-full hover:border-gray-300 dark:hover:border-gray-500 transition duration-200"
+          >
+            Entrar
+          </button>
+        </div>
+
+        {/* schedule preview */}
+        <div className="mt-20 w-full max-w-xl bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl overflow-hidden">
+          <div className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 flex items-center gap-2">
+            <span className="w-3 h-3 rounded-full bg-red-300" />
+            <span className="w-3 h-3 rounded-full bg-yellow-300" />
+            <span className="w-3 h-3 rounded-full bg-green-300" />
+            <span className="ml-2 text-xs text-gray-400 font-medium">Cronograma otimizado por I.A.</span>
+          </div>
+          <div className="p-4 bg-gray-50 dark:bg-gray-950">
+            <div className="grid grid-cols-5 gap-1.5 h-44 text-[8px] font-semibold">
+              {['SEG', 'TER', 'QUA', 'QUI', 'SEX'].map((day, i) => (
+                <div key={day} className="flex flex-col gap-0.5">
+                  <div className="text-center text-gray-400 text-[10px] mb-1">{day}</div>
+                  {timeBlocks[i].map((block, j) => (
+                    <div
+                      key={j}
+                      className={`${block.h} ${block.color} text-white flex items-center justify-center rounded px-0.5 text-center overflow-hidden`}
+                    >
+                      {block.label}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Social proof strip ────────────────────────────── */}
+      <div className="border-y border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900">
+        <div className="max-w-3xl mx-auto px-6 py-6 grid grid-cols-3 gap-4 text-center">
+          {[
+            { value: '100%', label: 'Alocação de agenda' },
+            { value: 'Zero', label: 'Tarefas esquecidas' },
+            { value: 'I.A.', label: 'Realocação automática' },
+          ].map(({ value, label }) => (
+            <div key={label}>
+              <p className="text-2xl font-extrabold text-gray-900 dark:text-white">{value}</p>
+              <p className="text-sm text-gray-400 mt-0.5">{label}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      {isLoginModalOpen && (
-        <LoginModal
-          onClose={closeLoginModal}
-        />
-      )}
+      {/* ── Features ──────────────────────────────────────── */}
+      <section className="py-24 px-6">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-xs font-bold uppercase tracking-widest text-yellow-500 text-center mb-4">Como funciona</p>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center text-gray-900 dark:text-white mb-16">
+            Sua rotina, organizada em três passos
+          </h2>
 
-      {isSignupModalOpen && (
-        <SignupModal
-          onClose={closeSignupModal}
-          onLoginClick={switchToLogin}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: <Brain />,
+                title: 'Cadastre suas disciplinas',
+                desc: 'Adicione manualmente ou via I.A. com o plano de ensino da matéria. O Beezer entende o peso e a urgência de cada uma.',
+                accent: 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400',
+              },
+              {
+                icon: <CalendarCheck />,
+                title: 'Defina seus horários livres',
+                desc: 'Informe quando você pode estudar. A I.A. distribui as atividades de forma inteligente, respeitando suas disponibilidades.',
+                accent: 'bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400',
+              },
+              {
+                icon: <Refresh />,
+                title: 'Conclua e realoque',
+                desc: 'Marque o que fez. Se algo ficar para trás, a I.A. redistribui automaticamente para que nada fique pendente.',
+                accent: 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400',
+              },
+            ].map(({ icon, title, desc, accent }) => (
+              <div key={title} className="flex flex-col gap-4 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-md transition duration-200">
+                <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${accent}`}>
+                  {icon}
+                </div>
+                <h3 className="text-base font-bold text-gray-800 dark:text-gray-100">{title}</h3>
+                <p className="text-sm text-gray-400 leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Before / After ───────────────────────────────── */}
+      <section className="py-24 px-6 bg-gray-50 dark:bg-gray-900">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-xs font-bold uppercase tracking-widest text-yellow-500 text-center mb-4">A diferença é clara</p>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center text-gray-900 dark:text-white mb-16">
+            Sem Beezer vs. com Beezer
+          </h2>
+
+          <div className="flex flex-col gap-10">
+            {/* Without */}
+            <div className="flex items-center gap-6">
+              <img src="/assets/gatinho_rosto_triste.svg" style={{ width: '72px', height: '72px' }} alt="" className="flex-shrink-0" />
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-gray-500 mb-2">Sem planejamento inteligente</p>
+                <div className="h-10 flex rounded-lg overflow-hidden shadow-sm">
+                  <div className="bg-red-400 w-[20%] flex items-center justify-start pl-2">
+                    <span className="text-white text-xs font-bold">20%</span>
+                  </div>
+                  <div className="bg-red-100 dark:bg-red-950/40 flex-1 flex items-center pl-3">
+                    <span className="text-red-400 text-xs">Tarefas acumuladas, prazos perdidos</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* With */}
+            <div className="flex items-center gap-6">
+              <img src="/assets/gatinho_rosto_feliz.svg" style={{ width: '72px', height: '72px' }} alt="" className="flex-shrink-0" />
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-gray-500 mb-2">Com Beezer</p>
+                <div className="h-10 flex rounded-lg overflow-hidden shadow-sm">
+                  <div className="bg-green-400 w-full flex items-center pl-3">
+                    <span className="text-white text-xs font-bold">100% alocado — tudo no prazo ✓</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Bottom CTA ───────────────────────────────────── */}
+      <section className="py-24 px-6 flex flex-col items-center text-center">
+        <Lottie
+          animationData={gatinhoBalao}
+          loop
+          autoplay
+          className="w-48 mb-4"
         />
-      )}
-    </Layout>
+
+        <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
+          Pronto para parar de improvisar?
+        </h2>
+        <p className="text-gray-400 mb-10 max-w-sm">
+          Junte-se a estudantes que já largaram as anotações caóticas e deixaram a I.A. trabalhar por eles.
+        </p>
+
+        <button
+          onClick={openSignup}
+          className="cursor-pointer flex items-center gap-2 px-8 py-4 bg-yellow-500 hover:bg-yellow-600 text-yellow-900 font-bold text-base rounded-full shadow-lg hover:shadow-xl transition duration-200"
+        >
+          <Zap /> Começar agora — é grátis
+        </button>
+
+        <img
+          src="/assets/gatinho_esq.svg"
+          style={{ width: '120px', height: 'auto' }}
+          alt=""
+          className="mt-16 opacity-60"
+        />
+      </section>
+
+      {/* ── Footer ───────────────────────────────────────── */}
+      <footer className="border-t border-gray-100 dark:border-gray-800 py-8 px-6 text-center">
+        <img src="/assets/logo.svg" style={{ width: '70px', height: 'auto' }} alt="Beezer" className="mx-auto mb-3 opacity-50" />
+        <p className="text-xs text-gray-300">© 2026 Beezer. Todos os direitos reservados.</p>
+      </footer>
+
+      {isLoginOpen && <LoginModal onClose={() => setIsLoginOpen(false)} onSignupClick={openSignup} />}
+      {isSignupOpen && <SignupModal onClose={() => setIsSignupOpen(false)} onLoginClick={openLogin} />}
+    </div>
   )
 }
 

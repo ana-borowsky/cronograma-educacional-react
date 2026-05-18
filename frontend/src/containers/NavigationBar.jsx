@@ -1,5 +1,4 @@
 import React from 'react';
-import { MdCalendarMonth, MdDescription } from 'react-icons/md';
 import { TabButton } from "@/components/schedule/TabButton"
 
 const NavigationBar = ({ currentPath = "/disciplines" }) => {
@@ -11,43 +10,33 @@ const NavigationBar = ({ currentPath = "/disciplines" }) => {
       <a
         href={href}
         className={`
-          flex items-center justify-center gap-2 px-4 pt-3 pb-2 text-lg font-semibold
-          transition duration-200 ease-in-out cursor-pointer relative z-10
-          
+          flex items-center gap-2 px-4 py-1.5 text-sm font-medium rounded-full
+          transition duration-200 ease-in-out cursor-pointer
           ${isActive
-            ? 'text-neutral-700 border-t border-l border-r border-neutral-500 rounded-tl-lg rounded-tr-lg' 
-            : 'text-neutral-500 hover:text-white hover:bg-neutral-500/50 hover:rounded-tl-lg hover:rounded-tr-lg'
+            ? 'bg-gray-100 text-gray-800 border border-gray-300'
+            : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
           }
-          ${!isActive && 'border-b border-transparent'} 
         `}
       >
         {icon}
         <span>{children}</span>
-        {isActive && (
-          <div
-            className="absolute bottom-[-2px] left-0 right-0 h-[2px] bg-background z-20"
-          />
-        )}
       </a>
     );
   };
 
   return (
-    <div className="w-full min-w-[1674px] flex justify-center">
-      <div className="w-full border-b border-neutral-500 flex justify-center items-end">
-
-        <div className="flex flex-row gap-0">
-          <NavTab href="/disciplines" icon={<MdDescription className="w-5 h-5" />}>
+    <div className="w-full flex justify-center">
+      <div className="w-full bg-white border-b border-gray-200 flex justify-center items-center py-3">
+        <div className="flex flex-row gap-2">
+          <NavTab href="/disciplines">
             Disciplinas
           </NavTab>
 
-          <NavTab href="/scheduleandtasks" icon={<MdCalendarMonth className="w-5 h-5" />}>
+          <NavTab href="/scheduleandtasks">
             Cronograma
           </NavTab>
         </div>
-
       </div>
-
     </div>
   )
 }

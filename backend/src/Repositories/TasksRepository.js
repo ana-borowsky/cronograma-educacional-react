@@ -135,11 +135,24 @@ class TasksRepository {
       return tasks
     }
     
+    async getWeekTasks(idUser, startDate, endDate) {
+      const [result] = await db.query(
+        `SELECT t.idTask, t.name, t.type, t.estimatedHours, t.dueDate, t.status, t.weight,
+                d.name AS disciplineName, d.color
+         FROM task t
+         JOIN discipline d ON t.idDiscipline = d.idDiscipline
+         WHERE d.idUser = ? AND t.dueDate BETWEEN ? AND ?
+         ORDER BY t.dueDate, t.weight DESC`,
+        [idUser, startDate, endDate]
+      )
+      return result
+    }
+
     async delete(idTask) {
       const values = [idTask]
       const query = "DELETE FROM task WHERE idTask = ?"
       const [result] = await db.query(query, values)
-      
+
       return result
     }
 }

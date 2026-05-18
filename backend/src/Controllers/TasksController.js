@@ -186,6 +186,29 @@ class TasksController {
     }
   }
 
+  static async getWeekTasks(req, res) {
+    try {
+      const { idUser } = req.params
+      const { weekStartDate } = req.query
+
+      if (!weekStartDate) {
+        return res.status(400).json({ error: "weekStartDate é obrigatório" })
+      }
+
+      const start = new Date(`${weekStartDate}T12:00:00`)
+      const end = new Date(start)
+      end.setDate(end.getDate() + 6)
+
+      const fmt = (d) => d.toISOString().split('T')[0]
+
+      const result = await new TasksService().getWeekTasks(Number(idUser), fmt(start), fmt(end))
+      return res.status(200).json(result)
+    } catch (err) {
+      console.error(err)
+      res.status(500).json({ error: "Erro ao obter tarefas da semana" })
+    }
+  }
+
   static async delete(req, res) {
     try {
       const { idTask } = req.params

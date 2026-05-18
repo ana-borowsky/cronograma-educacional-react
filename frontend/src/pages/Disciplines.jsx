@@ -1,22 +1,45 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Layout from "../components/layout/Layout"
-import NavigationBar from "../containers/NavigationBar"
 import Discipline from "../containers/discipline/Discipline"
 import AddDisciplineModal from "../components/discipline/AddDisciplineModal"
-import LoginModal from "../components/LoginModal"
-import SignupModal from "../components/SignupModal"
-import { useLocation } from 'react-router-dom'
 import { useLoading } from "@/context/LoadingContext"
-import { Button } from "@/components/ui/button"
+
+const ChevronLeftIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+  </svg>
+)
+
+const ChevronRightIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+  </svg>
+)
+
+const PlusIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+  </svg>
+)
+
+const DAY_ABBRS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']
+const MONTH_ABBRS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+
+const formatDateKey = (date) => {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+const isSameDay = (a, b) => formatDateKey(a) === formatDateKey(b)
+
 
 const Disciplines = () => {
-  const location = useLocation()
-
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
-  const [isSignupModalOpen, setIsSignupModalOpen] = useState(false)
   const [isAddDisciplineModalOpen, setIsAddDisciplineModalOpen] = useState(false)
   const [disciplines, setDisciplines] = useState([])
-
+  const [selectedDate, setSelectedDate] = useState(new Date())
+  const [selectedProject, setSelectedProject] = useState('all')
   const { isLoading, setLoading } = useLoading()
 
   useEffect(() => {
@@ -27,7 +50,6 @@ const Disciplines = () => {
     const MIN_TIME = 1000
     setLoading(true)
     const start = Date.now()
-
     try {
       const response = await fetch('http://localhost:8800/discipline/1')
       if (!response.ok) throw new Error()
@@ -46,77 +68,187 @@ const Disciplines = () => {
     }
   }
 
-  const openLoginModal = () => {
-    setIsSignupModalOpen(false)
-    setIsLoginModalOpen(true)
-  }
-  const closeLoginModal = () => setIsLoginModalOpen(false)
+  const projects = useMemo(() => {
+    const seen = new Map()
+    disciplines.forEach(d => {
+      if (d.project && !seen.has(d.project)) {
+        seen.set(d.project, d.color)
+      }
+    })
+    return Array.from(seen.entries()).map(([name, color]) => ({ name, color }))
+  }, [disciplines])
 
-  const openSignupModal = () => {
-    setIsLoginModalOpen(false)
-    setIsSignupModalOpen(true)
-  }
-  const closeSignupModal = () => setIsSignupModalOpen(false)
+  const filteredDisciplines = useMemo(() => {
+    if (selectedProject === 'all') return disciplines
+    return disciplines.filter(d => d.project === selectedProject)
+  }, [disciplines, selectedProject])
 
-  const openAddDisciplineModal = () => setIsAddDisciplineModalOpen(true)
-  const closeAddDisciplineModal = () => setIsAddDisciplineModalOpen(false)
+  const visibleDates = useMemo(() => {
+    return Array.from({ length: 5 }, (_, i) => {
+      const d = new Date(selectedDate)
+      d.setDate(d.getDate() - 2 + i)
+      return d
+    })
+  }, [selectedDate])
 
-  const switchToLogin = () => {
-    closeSignupModal()
-    openLoginModal()
+  const handlePrevDay = () => {
+    setSelectedDate(prev => {
+      const d = new Date(prev)
+      d.setDate(d.getDate() - 1)
+      return d
+    })
   }
+
+  const handleNextDay = () => {
+    setSelectedDate(prev => {
+      const d = new Date(prev)
+      d.setDate(d.getDate() + 1)
+      return d
+    })
+  }
+
+  const today = new Date()
 
   return (
-    <Layout subtitle="Visão Geral das Disciplinas">
-      <NavigationBar
-        currentPath={location.pathname}
-        openLoginModal={openLoginModal}
-        openSignupModal={openSignupModal}
-        openAddDisciplineModal={openAddDisciplineModal}
-      />
-      {disciplines.length != 0 ?  
-        <div className="w-4/5  flex flex-col p-5 gap-6 items-center overflow-x-scroll">
-          <div className="flex flex-col md:flex-row md:space-x-8 max-w-[1900px] mx-auto w-full px-4">
+    <Layout>
+      {/* Date Carousel */}
+      <div className="w-full bg-card border-b border-border py-4 px-6">
+        <div className="flex items-center justify-center gap-3">
+          <button
+            onClick={handlePrevDay}
+            className="cursor-pointer p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition"
+            aria-label="Dia anterior"
+          >
+            <ChevronLeftIcon />
+          </button>
 
-            <div className="flex space-x-6 pb-4">
-              {isLoading ? (
-                <p className="text-neutral-400">Carregando disciplinas...</p>
-              ) : (
-                disciplines.map((discipline) => (
-                  <Discipline
-                    key={discipline.idDiscipline}
-                    disciplineData={discipline}
-                    onRefresh={fetchDisciplines}
-                  />
-                ))
-              )}
-
-            </div>
+          <div className="flex items-center gap-1">
+            {visibleDates.map((date, i) => {
+              const isSelected = isSameDay(date, selectedDate)
+              return (
+                <button
+                  key={i}
+                  onClick={() => setSelectedDate(new Date(date))}
+                  className={`
+                    cursor-pointer flex flex-col items-center px-4 py-2 rounded-xl transition duration-200 min-w-[64px]
+                    ${isSelected
+                      ? 'border border-yellow-500'
+                      : 'text-muted-foreground hover:bg-muted'
+                    }
+                  `}
+                >
+                  <span className={`text-xs font-medium uppercase tracking-wide ${isSelected ? 'text-yellow-600' : 'text-muted-foreground'}`}>
+                    {DAY_ABBRS[date.getDay()]}
+                  </span>
+                  <span className={`text-2xl font-bold leading-tight ${isSelected ? 'text-yellow-600' : 'text-foreground'}`}>
+                    {date.getDate()}
+                  </span>
+                  <span className={`text-xs ${isSelected ? 'text-yellow-500' : 'text-muted-foreground'}`}>
+                    {MONTH_ABBRS[date.getMonth()]}
+                  </span>
+                </button>
+              )
+            })}
           </div>
+
+          <button
+            onClick={handleNextDay}
+            className="cursor-pointer p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition"
+            aria-label="Próximo dia"
+          >
+            <ChevronRightIcon />
+          </button>
+
+          <button
+            onClick={() => setSelectedDate(new Date())}
+            className="cursor-pointer ml-2 px-4 py-1.5 text-sm font-medium border border-border rounded-full text-foreground hover:bg-muted transition"
+          >
+            Hoje
+          </button>
         </div>
-      
-      : null}
-      
-      <div className="w-1/5 flex-col mx-auto items-center flex justify-center transition duration-200 mt-10 mb-20">
-
-        {disciplines.length == 0 ? <img
-          src="/assets/gatinho_balao.svg"
-          style={{ width: '300px', height: 'auto' }}
-          className="mt-30"
-        /> : null}
-
-        <Button
-          className="w-full transition duration-200"
-          variant="yellow-primary"
-          onClick={openAddDisciplineModal}
-        >
-          Inserir disciplinas
-        </Button>
       </div>
 
-      {isLoginModalOpen && <LoginModal onClose={closeLoginModal} />}
-      {isAddDisciplineModalOpen && <AddDisciplineModal idUser={1} onClose={closeAddDisciplineModal} onRefresh={fetchDisciplines} />}
-      {isSignupModalOpen && <SignupModal onClose={closeSignupModal} onLoginClick={switchToLogin} />}
+      {/* Project Filters */}
+      <div className="w-full bg-card border-b border-border px-6 py-3">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mr-1">Filtrar</span>
+          <button
+            onClick={() => setSelectedProject('all')}
+            className={`
+              cursor-pointer px-3 py-1 text-sm font-medium rounded-full border transition duration-200
+              ${selectedProject === 'all'
+                ? 'bg-muted text-foreground border-border'
+                : 'bg-card text-foreground border-border hover:bg-muted'
+              }
+            `}
+          >
+            Todos
+          </button>
+          {projects.map(({ name }) => (
+            <button
+              key={name}
+              onClick={() => setSelectedProject(selectedProject === name ? 'all' : name)}
+              className={`
+                cursor-pointer px-3 py-1 text-sm font-medium rounded-full border transition duration-200
+                ${selectedProject === name
+                  ? 'bg-muted text-foreground border-border'
+                  : 'bg-card text-foreground border-border hover:bg-muted'
+                }
+              `}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Discipline Columns */}
+      <div className="flex-grow w-full overflow-x-auto">
+        <div className="inline-flex min-w-full justify-center gap-4 p-6 pb-28 items-start">
+          {isLoading ? (
+            <p className="text-neutral-400 mx-auto mt-20">Carregando disciplinas...</p>
+          ) : filteredDisciplines.length === 0 ? (
+            <div className="flex flex-col items-center justify-center w-full py-20 gap-4">
+              <img
+                src="/assets/gatinho_balao.svg"
+                style={{ width: '250px', height: 'auto' }}
+                alt="Sem disciplinas"
+              />
+              <p className="text-muted-foreground text-sm">
+                {disciplines.length === 0
+                  ? 'Nenhuma disciplina cadastrada. Clique em + para adicionar!'
+                  : 'Nenhuma disciplina neste projeto.'}
+              </p>
+            </div>
+          ) : (
+            filteredDisciplines.map((discipline) => (
+              <Discipline
+                key={discipline.idDiscipline}
+                disciplineData={discipline}
+                onRefresh={fetchDisciplines}
+                selectedDate={formatDateKey(selectedDate)}
+              />
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Floating Add Button — centered */}
+      <button
+        onClick={() => setIsAddDisciplineModalOpen(true)}
+        className="cursor-pointer fixed bottom-8 left-1/2 -translate-x-1/2 w-14 h-14 bg-yellow-500 hover:bg-yellow-600 text-yellow-900 rounded-full shadow-xl flex items-center justify-center transition duration-200 hover:scale-105 z-20"
+        aria-label="Adicionar disciplina"
+      >
+        <PlusIcon />
+      </button>
+
+      {isAddDisciplineModalOpen && (
+        <AddDisciplineModal
+          idUser={1}
+          onClose={() => setIsAddDisciplineModalOpen(false)}
+          onRefresh={fetchDisciplines}
+        />
+      )}
     </Layout>
   )
 }

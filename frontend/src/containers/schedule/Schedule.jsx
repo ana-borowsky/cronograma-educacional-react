@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { DateTitle } from "@/components/schedule/DateTitle"
 import { TabButton } from "@/components/schedule/TabButton"
 import { GridSlot } from "@/components/schedule/GridSlot"
 import { EventSlot } from "@/components/schedule/EventSlot"
+import { EventModal } from "@/components/schedule/EventModal"
 import { ChevronLeft, ChevronRight } from "@/components/schedule/ScheduleData.jsx"
 import { useLoading } from "@/context/LoadingContext"
 
@@ -30,7 +31,7 @@ const getWeekRangeText = (startDate) => {
   const endDate = new Date(startDate)
   endDate.setDate(startDate.getDate() + 6)
   
-  const options = { month: 'short', day: 'numeric' }
+  const options = { month: 'long', day: 'numeric' }
   const startText = startDate.toLocaleDateString('pt-BR', options) 
   const endText = endDate.toLocaleDateString('pt-BR', options)
   
@@ -51,15 +52,14 @@ const convertDbToSlotKey = (freeTimeItem) => {
 }
 
 
-const Schedule = () => {
+const Schedule = ({ weekStartDate, onWeekChange }) => {
   const [activeTab, setActiveTab] = useState('agenda')
   const [dayEvents, setDayEvents] = useState([])
   const [studySlots, setStudySlots] = useState([])
   const [dbFreeTimes, setDbFreeTimes] = useState([])
+  const [selectedEvent, setSelectedEvent] = useState(null)
   const { isLoading, setLoading } = useLoading()
   const navigate = useNavigate()
-
-  const [weekStartDate, setWeekStartDate] = useState(getStartOfWeek(new Date('2025-11-17T12:00:00')))
 
   const fetchFreeTimes = async () => {
     try {
@@ -219,19 +219,15 @@ const Schedule = () => {
   }
 
   const handlePrevWeek = () => {
-    setWeekStartDate(prevDate => {
-      const newDate = new Date(prevDate)
-      newDate.setDate(newDate.getDate() - 7)
-      return newDate
-    })
+    const newDate = new Date(weekStartDate)
+    newDate.setDate(newDate.getDate() - 7)
+    onWeekChange(newDate)
   }
 
   const handleNextWeek = () => {
-    setWeekStartDate(prevDate => {
-      const newDate = new Date(prevDate)
-      newDate.setDate(newDate.getDate() + 7)
-      return newDate
-    })
+    const newDate = new Date(weekStartDate)
+    newDate.setDate(newDate.getDate() + 7)
+    onWeekChange(newDate)
   }
 
 
@@ -241,16 +237,16 @@ const Schedule = () => {
 
   return (
     <div className="w-2/3 flex flex-col gap-6">
-      <div className="bg-neutral-300 p-6 border border-neutral-400 rounded-lg flex-grow">
+      <div className="bg-card text-card-foreground p-6 border border-border rounded-xl shadow-sm flex-grow">
 
-        <div className="flex mb-4 border-neutral-400 -mt-6 -mx-6 px-6 pt-6 ">
-          <div className="flex flex-row gap-0 border-b-2 border-neutral-400 w-full">
+        <div className="flex mb-4 -mt-6 -mx-6 px-6 pt-6">
+          <div className="flex flex-row gap-2 border-b border-border w-full pb-3">
             <TabButton tabId="agenda" activeTab={activeTab} setActiveTab={setActiveTab}>Agenda da semana</TabButton>
             <TabButton tabId="estudo" activeTab={activeTab} setActiveTab={setActiveTab}>Horários de estudo</TabButton>
           </div>
         </div>
 
-        <div className="flex items-center justify-between mb-4 bg-neutral-200 rounded-lg h-12">
+        <div className="flex items-center justify-between mb-4 bg-muted border border-border rounded-lg h-12">
           <Button onClick={handlePrevWeek} variant="ghost" className="text-neutral-600" aria-label="Semana anterior" disabled={isLoading}>
             <ChevronLeft />
           </Button>
@@ -269,18 +265,18 @@ const Schedule = () => {
           <p className="text-neutral-500 text-center py-10">Carregando...</p>
         ) : (
           <div
-            className="calendar-grid gap-px grid bg-neutral-400 border border-neutral-400 rounded-lg overflow-hidden relative"
+            className="calendar-grid gap-px grid bg-border border border-border rounded-lg overflow-hidden relative"
             style={{
               gridTemplateColumns: `80px repeat(${daysOfWeek.length}, 1fr)`,
               gridTemplateRows: `auto repeat(${totalGridSlots}, 40px)`,
             }}
           >
-            <div className="day-label bg-neutral-300 text-neutral-600 font-bold p-2 text-sm" style={{ gridColumn: 1, gridRow: 1 }}>Hora</div>
-            
+            <div className="day-label bg-muted text-foreground font-bold p-2 text-sm" style={{ gridColumn: 1, gridRow: 1 }}>Hora</div>
+
             {daysOfWeek.map((day, dayIndex) => (
               <div
                 key={day}
-                className={`day-label bg-neutral-300 text-neutral-600 font-bold p-2 text-center text-sm ${dayIndex >= 5 ? 'text-white' : ''}`}
+                className={`day-label bg-muted text-foreground font-bold p-2 text-center text-sm ${dayIndex >= 5 ? 'text-muted-foreground' : ''}`}
                 style={{ gridColumn: dayIndex + 2, gridRow: 1 }}
               >
                 {day}
@@ -290,7 +286,7 @@ const Schedule = () => {
             {timeSlots.map((time, timeIndex) => (
               <div
                 key={time}
-                className="time-slot bg-neutral-300 text-neutral-500 text-xs font-semibold p-1 text-center border-neutral-400 flex items-center justify-center"
+                className="time-slot bg-muted text-muted-foreground text-xs font-semibold p-1 text-center flex items-center justify-center"
                 style={{ gridRow: timeIndex + 2, gridColumn: 1 }}
               >
                 {time}
@@ -298,7 +294,7 @@ const Schedule = () => {
             ))}
 
             <div
-              className="time-slot bg-neutral-300 text-neutral-500 text-xs font-semibold p-1 text-center border-neutral-400 flex items-center justify-center"
+              className="time-slot bg-muted text-muted-foreground text-xs font-semibold p-1 text-center flex items-center justify-center"
               style={{ gridRow: totalGridRows, gridColumn: 1 }}
             >
               00:00
@@ -328,6 +324,7 @@ const Schedule = () => {
                 key={index}
                 event={event}
                 isVisible={activeTab === 'agenda'}
+                onEventClick={setSelectedEvent}
               />
             ))}
           </div>
@@ -344,6 +341,10 @@ const Schedule = () => {
           </Button>
         </div>
       </div>
+
+      {selectedEvent && (
+        <EventModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+      )}
     </div>
   )
 }

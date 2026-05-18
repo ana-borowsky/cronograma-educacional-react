@@ -9,8 +9,8 @@ const colorStyle = {
 }
 
 const typeBadge = {
-  Prova:    'bg-blue-50 text-blue-500',
-  Trabalho: 'bg-green-50 text-green-600',
+  Prova:    'bg-blue-50 dark:bg-blue-950/40 text-blue-500 dark:text-blue-400',
+  Trabalho: 'bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400',
 }
 
 const formatDateForAPI = (date) => {

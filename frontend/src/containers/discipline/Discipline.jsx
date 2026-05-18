@@ -93,7 +93,7 @@ const TaskCard = ({ task, onEdit, onStatusChange }) => {
               <span className="text-xs text-muted-foreground/50">·</span>
             )}
             {isOverdue ? (
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 text-red-400 text-xs">
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 dark:bg-red-950/40 text-red-400 dark:text-red-400 text-xs">
                 Atrasado · {formatShortDate(task.dueDate)}
               </span>
             ) : task.dueDate ? (
@@ -201,7 +201,7 @@ const Discipline = ({ disciplineData, onRefresh, selectedDate }) => {
         />
 
         <div
-          className={`absolute top-3 right-3 p-1.5 bg-neutral-100 rounded transition-opacity duration-200 ${isHovering ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute top-3 right-3 p-1.5 bg-neutral-100 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-300 rounded transition-opacity duration-200 ${isHovering ? 'opacity-100' : 'opacity-0'}`}
         >
           <PencilIcon />
         </div>

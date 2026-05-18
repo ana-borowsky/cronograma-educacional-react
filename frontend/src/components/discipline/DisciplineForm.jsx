@@ -49,7 +49,7 @@ const ScheduleRow = ({ schedule, index, onChange, onRemove, showRemove }) => {
               className={`
                 cursor-pointer px-2.5 py-1 rounded-full text-xs font-semibold border transition duration-150
                 ${isSelected
-                  ? 'bg-yellow-50 border-yellow-400 text-yellow-700'
+                  ? 'bg-yellow-50 dark:bg-yellow-900/40 border-yellow-400 dark:border-yellow-600 text-yellow-700 dark:text-yellow-300'
                   : 'bg-card border-border text-muted-foreground hover:border-foreground/50 hover:bg-muted'
                 }
               `}
